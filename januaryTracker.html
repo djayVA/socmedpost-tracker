@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>January 2027 Content Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d0c0b;--panel:#1a1816;--line:#3b3733;--ink:#f5eee2;--mute:#b8afa2;--hot:#ff6b1a;--red:#e5322d;--yel:#ffd02e;--grn:#2fbf5b;--miss:#ff9d94}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,h5,.n{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h2{font-size:24px;margin-bottom:6px}h3{font-size:clamp(22px,4vw,30px);margin-bottom:6px}h4{font-size:18px;margin:26px 0 10px}h4 .mute{font:400 14px Inter,sans-serif;margin-left:6px}h5{font-size:15px;margin:20px 0 8px}
+p{margin:0}a{color:inherit}
+.w{max-width:960px;margin:auto;padding:24px 16px}
+.mute{color:var(--mute);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;min-height:44px}button:disabled{cursor:default;opacity:.35}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;background:var(--bg);border:1px solid #81786d;border-radius:10px;padding:9px 12px}
+textarea{min-height:84px;display:block}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;padding-block:18px;flex-wrap:wrap}.top h1{font-size:24px}
+.tools{display:flex;flex-wrap:wrap;gap:6px}.tools button,.nav button,.fil button{border:1px solid var(--line);border-radius:22px;padding:0 14px;font-size:14px}
+#save::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#81786d;margin-right:7px}#save[data-k=ok]::before{background:var(--grn)}#save[data-k=wait]::before{background:var(--yel)}#save[data-k=err]::before{background:var(--red)}
+.hero{background:var(--hot);color:#140a04}
+.hero .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:center;padding-block:20px}
+.hero .n{font-size:clamp(76px,20vw,128px);line-height:.85}
+.hero .big{font:800 clamp(21px,4.5vw,34px)/1.1 Archivo,sans-serif;display:block}
+.stats{display:flex;gap:6px 24px;flex-wrap:wrap;grid-column:1/-1;border-top:2px solid #140a04;margin-top:14px;padding-top:10px}
+.stats strong{font:800 20px Archivo,sans-serif;margin-right:4px}
+.nav{display:flex;align-items:center;gap:4px;margin-bottom:4px}.nav h2{flex:1;margin:0;font-size:clamp(18px,5vw,24px)}.nav button{min-width:44px}
+#hol{background:#2b2825;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(86px,1.5fr) repeat(5,minmax(44px,1fr));align-items:center;margin-top:10px}
+.dh{text-align:center;font-size:13px;color:var(--mute);line-height:1.25;border-radius:10px 10px 0 0;padding-block:4px}.dh b{display:block;color:var(--ink);font-size:15px}
+.ch{font-weight:600;font-size:14px;line-height:1.25;text-align:left;padding:4px 0}.ch small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.c{display:grid;place-items:center;height:56px}.now{background:#292420}.off::after{content:"";width:8px;height:2px;background:var(--line)}
+.dot{width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;border:2px solid transparent}
+.dot.ring{border-color:#81786d}.dot svg{width:18px;height:18px}
+.dot i{width:32px;height:32px;border-radius:50%;border:2px solid var(--red);background:#4a1513;color:#fff;display:grid;place-items:center;font:800 17px/1 Archivo,sans-serif}
+.dot.today i,.dot.miss i{background:var(--red)}.dot.today i{box-shadow:0 0 0 2px var(--ink)}
+.dot.rev i{background:var(--yel);border-color:var(--yel);color:#1a1300}.dot.live i{background:var(--grn);border-color:var(--grn);color:#04210d}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}.key i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.alt{background:var(--panel)}
+.open{list-style:none;margin:10px 0 0;padding:0}.open li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.open div{flex:1}
+em{font-style:normal;color:var(--miss)}em.ok{color:#7fe09f}.open p{white-space:pre-wrap;overflow-wrap:anywhere}
+.open button,.row button{background:var(--ink);color:#140a04;font-weight:600;border-radius:22px;padding:0 18px;flex:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tabs button{border:1px solid var(--line);border-radius:10px;padding:6px 14px;font-weight:600;text-align:left;line-height:1.25}
+.tabs small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.tabs [aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#140a04}.tabs [aria-pressed=true] small{color:#140a04}
+.fil{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:8px}.fil div{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.chan{margin-top:26px}.chan+.chan{margin-top:56px;padding-top:28px;border-top:2px solid var(--hot)}
+.brief{margin-top:12px;font-size:15px}.brief ul{margin:6px 0 0;padding-left:20px;color:var(--mute)}
+.empty{padding:28px 0;color:var(--mute)}
+.post{background:var(--panel);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.hd{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;padding:14px}.hd:hover{background:#242120}.hd:focus-visible{outline-offset:-3px;border-radius:12px}
+.date{text-align:center;font-size:13px;color:var(--mute);line-height:1.2}.date b{display:block;font:800 24px/1 Archivo,sans-serif;color:var(--ink)}
+.tt>*{display:block}.tt>b{font-size:17px;line-height:1.3}.hk{color:var(--ink);opacity:.85;font-size:15px;margin:2px 0 4px;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pill{font-size:13px;font-weight:600;border-radius:20px;padding:4px 12px;background:#4a1513;color:#fff;white-space:nowrap}.pill.miss,.pill.today{background:#c92722}.pill.rev{background:var(--yel);color:#1a1300}.pill.live{background:var(--grn);color:#04210d}
+.body{padding:4px 14px 18px;border-top:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.acts button{border-radius:22px;padding:0 16px;font-weight:600;border:1px solid var(--line);font-size:14px}
+.acts [aria-pressed=true]{border-color:transparent}.acts .s-todo[aria-pressed=true]{background:#c92722;color:#fff}.acts .s-rev[aria-pressed=true]{background:var(--yel);color:#1a1300}.acts .s-live[aria-pressed=true]{background:var(--grn);color:#04210d}
+.note{background:#3a3210;border-radius:10px;padding:10px 14px;margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chks{display:flex;flex-wrap:wrap;gap:0 22px}.chk{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--grn)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 28px;margin:8px 0 16px}.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:0;font-size:15px}
+.copy{background:var(--bg);border-radius:10px;margin-bottom:10px;padding:6px 14px 14px}.copy>div{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}.copy>div .mute{flex:1}
+.copy button{background:var(--hot);color:#140a04;font-weight:600;border-radius:22px;padding:0 18px;font-size:14px;min-height:38px;margin:4px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 Inter,sans-serif;margin:4px 0 0}
+.lv{border-radius:10px;padding:10px 14px;font-size:15px;background:#2b2825}.lv.req{background:#4a1513}
+.body ol{margin:0;padding-left:22px;font-size:15px}.body li{margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row input{flex:1 1 180px;width:auto}
+.items{list-style:none;padding:0;margin:0 0 8px}.items li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin:0;overflow-wrap:anywhere}.items button{color:var(--miss);font-size:14px;flex:none}
+.month{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 8px}
+.month button{height:112px;border-radius:8px;background:#2b2825;position:relative;overflow:hidden;padding:10px;text-align:left}.month i{position:absolute;inset:auto 0 0;background:#1c7a3a}.month span{position:relative;display:block;font-size:14px;height:100%}.month b,.month small{display:block}.month small{font-size:13px;line-height:1.25;margin-top:4px;color:#ddd5c8}
+.month .full i{background:var(--grn)}.month .full span,.month .full small{color:#04210d}.month .sel{box-shadow:0 0 0 2px var(--ink)}
+.bar{display:grid;grid-template-columns:104px minmax(0,1fr) 96px;gap:10px;align-items:center;padding:7px 0;font-size:14px}.bar u{display:block;height:16px;background:#2b2825;border-radius:3px;overflow:hidden}.bar u i{display:block;height:100%;background:var(--grn)}.bar span{text-align:right}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 32px;margin-top:8px}.how div{border-top:1px solid var(--line);padding:10px 0;font-size:15px}.how b{display:block}
+dialog{width:min(440px,calc(100vw - 32px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px}dialog::backdrop{background:#000b}
+dialog button{display:block;width:100%;border-radius:10px;font-weight:600;padding:10px 14px;margin-top:10px}dialog label{display:block;margin:16px 0 4px;font-size:14px}
+#so,#sx,#an{border:1px solid var(--line)}#sg{background:var(--grn);color:#04210d}#sy{background:var(--yel);color:#1a1300}#sr{background:#c92722;color:#fff}#ay{background:var(--hot);color:#140a04}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:#140a04;font-weight:600;border-radius:22px;padding:10px 20px;opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.hd{grid-template-columns:36px minmax(0,1fr);gap:4px 12px}.pill{grid-column:2;justify-self:start}.fil{grid-template-columns:1fr 1fr}.fil input{grid-column:1/-1}.month{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="w top"><div><h1>January 2027 content planner</h1><span class="mute">Michael Vallee · Real Broker · One Real Mortgage</span></div>
+<div class="tools"><button data-a="csv">Export CSV</button><button data-a="backup">Back up</button><button data-a="restore">Restore</button><button data-a="reset">Reset</button></div>
+<span class="mute" id="save" role="status">Loading…</span></header>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<section class="hero"><div class="w"><div class="n" id="num">0</div><div><b class="big" id="say"></b><span id="sub"></span></div>
+<div class="stats"><span><strong id="yr">–</strong>hit rate</span><span><strong id="tot">0</strong><span id="totn"></span></span><span><strong id="apr">0</strong><span id="aprn"></span></span><span><strong id="lds">0</strong>leads</span></div></div></section>
+<main>
+<section class="w"><div class="nav"><h2 id="wk"></h2><button id="prev" aria-label="Previous week">‹</button><button id="cur">Today</button><button id="next" aria-label="Next week">›</button></div>
+<p class="mute" id="theme"></p><p id="hol" hidden></p>
+<div class="grid" id="grid"></div>
+<div class="key mute"><span><i style="background:var(--red)"></i>To do (“!” is overdue)</span><span><i style="background:var(--yel)"></i>Question or review</span><span><i style="background:var(--grn)"></i>Live</span><span>Tap a circle to update it. Tap a channel name to see its posts.</span><span>Outer ring: Instinct script day.</span></div></section>
+<section class="alt"><div class="w"><div id="rvw"><h2>Waiting on review</h2><p class="mute">Questions from every week.</p><ul class="open" id="rev" style="margin-bottom:32px"></ul></div><h2>Needs posting</h2><p class="mute" id="osub"></p><ul class="open" id="open"></ul></div></section>
+<section class="w" id="channels"><h2>Posts by channel</h2><p class="mute">Each channel has its own plan. Open a post for the script, caption, steps, links and leads.</p>
+<div class="tabs" id="tabs"></div>
+<div class="fil"><input type="search" id="fq" aria-label="Search all posts" placeholder="Search all channels"><select id="fw" aria-label="Week"></select><select id="fs" aria-label="Status"><option value="all">Any status</option><option value="todo">To do</option><option value="over">Overdue</option><option value="rev">Question or review</option><option value="live">Live</option><option value="orm">Needs ORM approval</option><option value="fill">Has blanks to fill in</option></select>
+<div><button data-a="expand">Open all</button><button data-a="collapse">Close all</button><button data-a="clear">Clear filters</button></div></div>
+<div id="list"></div></section>
+<section class="alt"><div class="w"><h2>The month</h2><p class="mute">Each box fills as the week’s 21 posts go live. Tap one to open it above.</p><div class="month" id="month"></div>
+<h2 style="margin-top:32px">Hit rate by channel</h2><p class="mute" id="chs"></p><div id="bars"></div></div></section>
+<section class="w"><h2>Before anything goes live</h2><div class="how">
+<div><b>ORM approval comes first</b><span class="mute">Posts marked “ORM approval required” wait for written approval at onereal.link/orm-approval. If the words change, send it again.</span></div>
+<div><b>Loan posts stay number-free</b><span class="mute">No rates, payments, down payment amounts or percentages, in the post or in the comments.</span></div>
+<div><b>Disclosures go in the text</b><span class="mute">The Copy buttons already add them. Keep them off the video overlay unless ORM asks for them on screen.</span></div>
+<div><b>Scripts stay word for word</b><span class="mute">Paste them into HeyGen as written, then check names, pacing and captions before export.</span></div>
+<div><b>Fill in every [bracket]</b><span class="mute">Use the “Has blanks to fill in” filter to find them. Only true stories, real reviews and real numbers.</span></div>
+<div><b>Recheck rental rules</b><span class="mute">Confirm Flagstaff and Coconino County short-term rental rules the week of January 25.</span></div></div></section>
+</main>
+<footer class="alt"><div class="w mute"><p>booktimenow.com · ValleeRealty.com · Michael@ValleeRealty.com</p><p id="disc" style="margin-top:8px"></p></div></footer>
+<dialog id="dlg" aria-labelledby="dtt"><h2 id="dtt"></h2><p class="mute" id="dd"></p><button id="so">Open the full post</button><button id="sg">Live</button><label for="note">Question, or a link to review</label><textarea id="note" maxlength="1000"></textarea><button id="sy">Question or review</button><button id="sr">To do</button><button id="sx">Cancel</button></dialog>
+<dialog id="ask" aria-labelledby="ah"><h2 id="ah"></h2><p id="am"></p><button id="ay"></button><button id="an">Cancel</button></dialog>
+<div id="toast" role="status"></div>
+
+<!-- ================= CONTENT: 84 posts. Edit words here. Don't change the dates or channel codes. ================= -->
+<script>
+const PLAN=[];
+const add=(ch,date,p)=>PLAN.push(Object.assign({ch,date},p));
+/* ================= GOOGLE BUSINESS PROFILE · Mon, Wed, Fri ================= */
+add("gbp","2027-01-04",{t:"Your 2027 home-buying plan starts with a map, not an app",q:"What should I do first if I want to buy a home this year?",
+c:["Thinking about buying in Northern Arizona this year? Start with your map before you start scrolling.","Pick your top two areas. Drive your real route at the time you'd really drive it. Then write down three must-haves and three things you can live without.","That one page will save you more weekends than any listing alert.","My Flagstaff page has local details and current listings to help you narrow it down. Tap Learn more, or message me your must-have list and I'll tell you which areas fit it."],
+s:"Want to buy a home in Northern Arizona this year? Don't start with an app. Start with a map.\n\nPick two areas. Drive your real route, at the time you'd really drive it. Then write down three must-haves and three things you can live without.\n\nThat one page will save you a lot of weekends. Tap the button to see what's available in Flagstaff today.",
+v:"Real photo of a Flagstaff street with the San Francisco Peaks behind it.",link:"https://valleerealty.com/flagstaff-AZ",l:"rec",why:"Fair Housing: describe places and features only. Never who lives there, 'safe', or school quality."});
+add("gbp","2027-01-06",{t:"Touring homes in the snow",q:"Is winter a bad time to look at homes in Flagstaff?",
+c:["Snow on the ground? Good. Winter shows you things a July showing never will.","Look for ice along the roof edge, water stains near windows and ceilings, how the driveway handles shade, and whether the heat feels even from room to room.","Ask who plows the road and when. It's a small question with a big effect on your mornings.","See which homes are open this weekend and bring boots. Tap Learn more for the open house list."],
+s:"Snow on the ground? That's a great time to tour a home in Flagstaff.\n\nLook for ice along the roof edge. Look for water stains near the windows. Check whether the heat feels even in every room. And ask who plows the road.\n\nWinter shows you what summer hides. Tap the button to see this weekend's open houses, and bring your boots.",
+v:"Real photo of a snowy home exterior with a clear view of the roofline.",link:"https://valleerealty.com/open-house-weekend",l:"rec",why:"General buying tips. Include the broker name. Recommend a licensed inspector for anything you spot."});
+add("gbp","2027-01-08",{t:"What living in Munds Park is really like",q:"What is it like to live in Munds Park, AZ?",
+c:["I live in Munds Park, so I get asked about it a lot. Here's the short version.","It's small and quiet, tucked in the pines just south of Flagstaff off I-17. You'll find cabins, A-frames and plenty of trees. You'll also want to plan for winter access, heating, and a drive into Flagstaff for bigger errands.","Before you buy, check road maintenance, water and sewer or septic, and any association rules on the exact property.","Current homes and local details are on my Munds Park page. Questions? Send me a message. I'm usually right down the road."],
+s:"I live in Munds Park, and here's the honest version.\n\nIt's quiet. It's in the pines. And it's just south of Flagstaff, right off I-17. You'll find cabins and A-frames, and you'll plan for snow, heating, and a drive into town for bigger errands.\n\nFor some people, that's perfect. Tap the button to see what's for sale here right now.",
+v:"Michael's own photo of the pines or a quiet Munds Park street.",link:"https://valleerealty.com/munds-park-AZ",l:"rec",why:"Fair Housing: features and location only. Include the broker name."});
+add("gbp","2027-01-11",{t:"Homes with assumable loans",q:"What is an assumable mortgage?",
+c:["Some homes come with a loan a qualified buyer may be able to take over. It's called an assumable mortgage, and many buyers have never heard of it.","FHA, VA and USDA loans are the common types. The loan servicer has to approve the buyer, and the buyer has to cover the difference between the price and the remaining loan balance.","It isn't right for everyone, and it can take longer than a typical purchase. It's still worth asking about.","Tap Learn more to browse Arizona homes that may have assumable loans. You're free to use any lender you choose."],
+s:"Did you know some home loans can be taken over by the buyer?\n\nIt's called an assumable mortgage. FHA, VA and USDA loans are the common types. The servicer has to approve you, and you cover the difference between the price and the loan balance.\n\nIt's not for everyone. But it's worth asking about. Tap the button to see homes that may qualify.",
+v:"Real photo of keys being handed over at a front door. No numbers in frame.",link:"https://valleerealty.com/assumable-mortgage-homes",l:"req",why:"Loan content. ORM approval before posting. No rates, payments, balances or down payment figures. Confirm the Google profile is an approved venue for mortgage content."});
+add("gbp","2027-01-13",{t:"New construction: bring your own agent",q:"Do I need my own agent to buy new construction?",
+c:["The person in the model home is friendly and helpful. They also work for the builder.","You can bring your own agent, and it's best to do it on your very first visit. Many builders ask you to register your agent up front.","Ask what's included and what's an upgrade, whether the builder is offering concessions, and when your own inspector can walk the home.","I keep a page of new homes where concessions are being offered. Tap Learn more to see it."],
+s:"Heading to a model home this weekend? One quick tip.\n\nThe salesperson works for the builder. So bring your own agent on the very first visit.\n\nThen ask three things. What's included? What's an upgrade? And is the builder offering any concessions right now?\n\nTap the button to see new homes where concessions are being offered.",
+v:"Real photo of a new home exterior or a model home entry. Don't show builder branding.",link:"https://valleerealty.com/new-construction-offering-concessions",l:"rec",why:"Concessions depend on the builder, lender and loan program. Don't quote amounts. Include the broker name."});
+add("gbp","2027-01-15",{t:"Price reduced: deal or warning sign?",q:"Why was the price on this house reduced?",
+c:["A price cut isn't automatically a deal. It isn't automatically a problem either.","Sometimes the home started too high. Sometimes the seller's timing changed. And sometimes an inspection turned something up.","Before you get excited, compare it with homes that recently sold nearby, look at the full price history, and have your agent ask why it changed.","Tap Learn more to see this week's price reductions. If one catches your eye, send it to me and I'll look at the recent sales with you."],
+s:"You see the words price reduced. Is it a deal, or a warning sign?\n\nIt could be either. Maybe the home started too high. Maybe the seller's timing changed. Maybe an inspection found something.\n\nSo compare it with recent sales, and ask why the price moved. Tap the button to see this week's price reductions.",
+v:"Real photo of a yard sign or home exterior with no visible address.",link:"https://valleerealty.com/price-reduced-listings",l:"rec",why:"Don't name a specific listing unless its listing broker is credited. Include the broker name."});
+add("gbp","2027-01-18",{t:"What is my home worth in 2027?",q:"How do I find out what my house is worth?",
+c:["If you're curious what your home might sell for this year, start with two numbers.","The first is a free online estimate. It's fast, and it gives you a ballpark.","The second is a real comparison of similar homes that sold nearby. It accounts for the things a computer can't see, like your new roof, your view, or the kitchen you just finished.","Get your free estimate through the button below. If you'd like the second number, reply and I'll put it together for you."],
+s:"Wondering what your home is worth this year? You need two numbers.\n\nThe first is a free online estimate. It's quick, and it's a ballpark.\n\nThe second is a real comparison of homes that sold near you. That one can account for your roof, your view, and your new kitchen.\n\nTap the button to get the first number free.",
+v:"Real photo of a well-kept Northern Arizona home in winter light.",link:"https://valleerealty.com/evaluation",l:"rec",why:"An online estimate and a market analysis aren't appraisals. Don't promise a price. Include the broker name."});
+add("gbp","2027-01-20",{t:"The winter home check",q:"What should I do to maintain my home in winter?",
+c:["Ten minutes this week could spare your home a very expensive morning.","Know where your main water shutoff is. Disconnect the garden hoses. Swap the furnace filter. Clear snow away from vents and the gas meter. Test the smoke and carbon monoxide alarms.","If you have a cabin that sits empty, ask a neighbor to look in after a hard freeze.","I put a full home maintenance plan on my site for anyone to use. Tap Learn more."],
+s:"Homeowners, take ten minutes this week.\n\nFind your main water shutoff. Disconnect the garden hoses. Change the furnace filter. Clear the snow away from your vents. And test your smoke and carbon monoxide alarms.\n\nIt's not exciting. But it beats a burst pipe. Tap the button for the full home maintenance plan.",
+v:"Real photo of a snow-covered home or a hand changing a furnace filter.",link:"https://valleerealty.com/home-maintenance-plan",l:"none",why:"Homeowner tips with no financing or property claims."});
+add("gbp","2027-01-22",{t:"Sell now or wait for spring?",q:"Should I sell my house now or wait until spring?",
+c:["Should you list now or wait for spring? Here's how I'd think it through.","Winter often means fewer homes competing with yours. Spring often brings more buyers, and more sellers too.","So ask yourself three things. Is the house ready? Do you know where you're going next? Would a few months of prep change what a buyer sees?","If it's ready, waiting isn't always better. If it isn't, now is the time to start. Tap Learn more to see how I help sellers."],
+s:"Should you sell now, or wait for spring?\n\nWinter often means less competition. Spring often means more buyers, and more sellers.\n\nSo ask yourself. Is the house ready? Do you know where you're going next? And would a few months of prep change what a buyer sees?\n\nTap the button and let's figure out your timing.",
+v:"Real photo of a warm, lit living room with snow outside the window.",link:"https://valleerealty.com/sell",l:"rec",why:"Market timing. Keep 'often' and add no statistics unless they're sourced and dated. Include the broker name."});
+add("gbp","2027-01-25",{t:"Buying a short-term rental near Flagstaff",q:"Can I buy a short-term rental in Flagstaff?",
+c:["Before you fall for the hot tub and the view, check the rules.","Flagstaff requires a license for short-term rentals inside the city. Homes outside city limits, including Munds Park, fall under Coconino County. A property can also have its own HOA or deed restrictions.","Rules and fees change, so confirm them with the city or county for the exact address before you write an offer.","I wrote a book on this subject and I still check every time. Tap Learn more to see short-term rental properties for sale."],
+s:"Thinking about a short-term rental near Flagstaff? Check the rules before you check the hot tub.\n\nInside the city, you need a license. Outside the city, county rules apply. And the property may have its own HOA or deed restrictions.\n\nI wrote a book on short-term rentals, and I still check every address. Tap the button to see what's for sale.",
+v:"Real photo of a cabin in the pines at dusk with the lights on.",link:"https://valleerealty.com/short-term-rentals-for-sale",l:"rec",why:"No income, occupancy or return figures. Rental income isn't guaranteed. Recheck the city and county rules the week this posts."});
+add("gbp","2027-01-27",{t:"Homes with a casita or guest house",q:"What is an ADU and are they allowed in Arizona?",
+c:["A casita can be a guest suite, a home office, a place for a parent, or a rental where the rules allow it.","Arizona law now requires larger cities to allow them on many single-family lots, but size, setback and rental rules still vary by address.","If a home already has one, ask for the permits. An unpermitted casita can turn into your problem after closing.","I keep a page of Arizona homes with a second unit. Tap Learn more to take a look."],
+s:"A casita can be a guest suite, an office, or a rental where the rules allow it.\n\nBut before you buy a home that has one, ask one question. Was it permitted?\n\nIf it wasn't, that can become your problem after closing. So get the permits first, then fall in love.\n\nTap the button to see Arizona homes with a second unit.",
+v:"Real photo of a home with a detached guest house.",link:"https://valleerealty.com/adu-properties",l:"rec",why:"Zoning varies by address. Send people to the city or county planning office and don't give legal advice."});
+add("gbp","2027-01-29",{t:"Looking at a duplex, triplex or fourplex",q:"Is buying a duplex a good first investment?",
+c:["A small multi-family property can be a home and an investment at the same address.","Before you write an offer, ask for the current leases, 12 months of utility bills, and the age of each roof, furnace and water heater. Two units can mean two of everything to repair.","Then run your numbers with a vacant month built in. If it only works when nothing goes wrong, keep looking.","Tap Learn more to see multi-family properties for sale in Arizona."],
+s:"Looking at a duplex? Ask for three things before you write an offer.\n\nThe current leases. Twelve months of utility bills. And the age of every roof, furnace and water heater.\n\nThen run the numbers with a vacant month built in. If it only works when nothing goes wrong, keep looking.\n\nTap the button to see multi-family homes for sale.",
+v:"Real photo of a small multi-unit building with no visible address.",link:"https://valleerealty.com/multi-family-properties-for-sale",l:"rec",why:"No income or return figures. Rental income isn't guaranteed. If you add anything about loans, ORM approval becomes required."});
+
+/* ================= YOUTUBE B2C · Mon, Wed, Fri ================= */
+add("ytc","2027-01-04",{t:"5 things to do in January if you want to buy this year",q:"What should I do first if I want to buy a house this year?",
+title:"Buying a Home in 2027? Do These 5 Things in January",os:"BUYING IN 2027? START HERE",
+s:"If you want to buy a home in 2027, here are five things to do in January. And looking at houses isn't one of them.\n\nNumber one. Write down why you're moving. More space, a shorter drive, a fresh start. When you get tired of looking, that reason will keep you steady.\n\nNumber two. Pull your free credit reports and read them line by line. If something's wrong, you can dispute it, and that takes time.\n\nNumber three. Track what you actually spend for thirty days. Not what you think you spend. This tells you what feels comfortable.\n\nNumber four. Choose two areas, not ten. Drive both of them on a weekday, at the time you'd really be driving.\n\nNumber five. Pick your people early. A good agent and a lender you trust should be on your side before the right house shows up, not after.\n\nDo one a week and you'll be ready while everyone else is still scrolling.\n\nI've bought more than fifty houses, and I'll tell you this. The easy ones start with the work you do before you walk in the door.\n\nIf you want help building your plan, book a free fifteen-minute call. The link is on my channel.",
+c:["Want to buy a home in 2027? Don't start with listings. Start with these five January steps, so you're ready when the right house shows up.","1. Write down why you're moving\n2. Read your free credit reports\n3. Track your real spending for 30 days\n4. Choose two areas and drive them\n5. Pick your agent and lender early"],
+v:"Avatar to camera. A large 1 to 5 counter changes with each step. B-roll: notebook, a Flagstaff road, coffee on a table.",tags:["#HomeBuyingTips","#FirstTimeHomeBuyer","#ArizonaRealEstate","#FlagstaffRealEstate","#Shorts"],
+page:["See Flagstaff homes and local info","https://valleerealty.com/flagstaff-AZ"],next:"Touring a Flagstaff Home in Winter? Check These 6 Things",l:"req",why:"Mentions credit reports and choosing a lender. ORM approval before posting. Say viewers can use any lender they choose."});
+add("ytc","2027-01-06",{t:"6 things to check when touring a home in winter",q:"What should I look for when buying a house in the snow?",
+title:"Touring a Flagstaff Home in Winter? Check These 6 Things",os:"WINTER SHOWS WHAT SUMMER HIDES",
+s:"Winter is one of the best times to look at a house in Flagstaff. The snow tells you things the seller might not know.\n\nHere are six things to check.\n\nOne. Look up. Thick ice along the edge of the roof can mean heat is escaping from the attic.\n\nTwo. Look at the ceilings and around the windows. Fresh stains deserve a question.\n\nThree. Walk the driveway. Is it steep? Is it in the shade all day? You'll be living with that in January.\n\nFour. Feel the heat in every room, especially the ones farthest from the furnace. Ask how old the system is.\n\nFive. Ask who plows the road, and how soon after a storm. In some areas it's the city. In others it's the county, or an association, or you.\n\nSix. Ask for last winter's heating bills. That's a real number, and it belongs in your budget.\n\nNone of this replaces a professional inspection. It just helps you decide which house is worth inspecting.\n\nSave this for your next showing. And if you want someone local walking through with you, book a free call. The link is on my channel.",
+c:["Touring homes in Flagstaff while there's snow on the ground? Good. Here are six things to check that you'd never notice in July.","1. Ice along the roof edge\n2. Stains on ceilings and near windows\n3. Driveway slope and shade\n4. Even heat in every room\n5. Who plows the road\n6. Last winter's heating bills","This doesn't replace a licensed home inspection."],
+v:"Avatar over real winter footage: roofline, driveway, thermostat. Show the number and a two-word label for each check.",tags:["#FlagstaffRealEstate","#HomeBuyingTips","#WinterHome","#HomeInspection","#Shorts"],
+page:["This weekend's open houses","https://valleerealty.com/open-house-weekend"],next:"Flagstaff or Munds Park? 5 Differences That Matter",l:"rec",why:"General buying tips. Keep the line about a professional inspection. Include the broker name."});
+add("ytc","2027-01-08",{t:"Flagstaff or Munds Park?",q:"Is it better to live in Flagstaff or Munds Park?",
+title:"Flagstaff or Munds Park? 5 Differences That Matter",os:"FLAGSTAFF OR MUNDS PARK?",
+s:"Flagstaff or Munds Park? They're on the same highway, but daily life feels different. I live in one and work in both, so here are five differences.\n\nFirst, errands. In Flagstaff, the big stores and the hospital are in town. From Munds Park, you're driving in for most of that.\n\nSecond, noise. Flagstaff has a downtown, a university and trains. Munds Park has trees.\n\nThird, the homes. Flagstaff has houses, townhomes and condos. Munds Park leans toward cabins and A-frames.\n\nFourth, who sets the rules. Flagstaff is a city, with city rules. Munds Park is outside city limits, so county rules apply. That matters if you ever want to build, or rent the place out.\n\nFifth, winter. Both get real snow. In Munds Park, plan on taking the interstate whenever you need something.\n\nSo which one's better? Neither. If you want to walk to dinner, start with Flagstaff. If you want to hear the wind in the pines, come see Munds Park.\n\nTell me in the comments which one sounds like you. And if you want a tour of both in one afternoon, book a free call. The link is on my channel.",
+c:["Flagstaff and Munds Park are on the same highway, but daily life feels very different. A local agent who lives in Munds Park compares errands, noise, home styles, local rules and winter."],
+v:"Avatar to camera with a split screen: downtown Flagstaff on one side, Munds Park pines on the other.",tags:["#MundsPark","#FlagstaffAZ","#MovingToArizona","#NorthernArizona","#Shorts"],
+page:["Munds Park homes and local info","https://valleerealty.com/munds-park-AZ"],next:"What Is an Assumable Mortgage? Plain English",l:"rec",why:"Fair Housing: compare features, distance and rules only. Never describe who lives in either place."});
+add("ytc","2027-01-11",{t:"Assumable mortgages in plain English",q:"How does an assumable mortgage work?",
+title:"What Is an Assumable Mortgage? Plain English",os:"TAKE OVER THE SELLER'S LOAN?",
+s:"What if you could take over the seller's home loan instead of getting a brand-new one? Sometimes you can. It's called an assumable mortgage.\n\nHere's how it works. You buy the home, and with the servicer's approval, the seller's existing loan becomes yours. Same loan, same terms, new borrower.\n\nWhich loans? Usually FHA, VA and USDA loans. Most conventional loans can't be assumed.\n\nNow the three things people miss.\n\nFirst, you still have to qualify. The servicer reviews your credit and your income.\n\nSecond, the gap. If the home costs more than what's left on the loan, you need to cover the difference. That can be a big number, and it's what stops most of these deals.\n\nThird, patience. The approval can take longer than a typical purchase, so everyone needs to agree on the timeline.\n\nAnd if you're a veteran selling with a VA loan, ask what happens to your entitlement before you agree to anything.\n\nIs it right for you? It depends on the home, the loan and your savings.\n\nI keep a page of Arizona homes that may have assumable loans. Book a free call and we'll go through it together. The link is on my channel.",
+c:["Some home loans can be taken over by a qualified buyer. Here's how an assumable mortgage works, which loan types usually allow it, and the three things people miss.","Program availability and qualification are subject to applicable requirements. You may use any lender you choose."],
+v:"Avatar to camera. Simple animated graphic: the loan moves from SELLER to BUYER, then a labeled GAP block. No dollar amounts.",tags:["#AssumableMortgage","#HomeBuyingTips","#VALoan","#FHALoan","#ArizonaRealEstate","#Shorts"],
+page:["Homes that may have assumable loans","https://valleerealty.com/assumable-mortgage-homes"],next:"The Builder's Agent Doesn't Work for You",l:"req",why:"Loan content. ORM approval before posting. No rates, payments, balances or down payment figures. Don't call it a better deal."});
+add("ytc","2027-01-13",{t:"Buying new construction in Arizona",q:"Do I need my own agent and an inspection for a new build?",
+title:"The Builder's Agent Doesn't Work for You",os:"BUYING A NEW BUILD? WATCH THIS",
+s:"You walk into a beautiful model home. Someone friendly offers you a bottle of water. They're great. They also work for the builder.\n\nIf you're buying new construction in Arizona, here are five questions to ask before you sign.\n\nOne. What's included, and what's an upgrade? That model may be loaded with extras. Ask for the list in writing.\n\nTwo. Are you offering any concessions? Builders sometimes help with closing costs or upgrades. Ask what the conditions are, and compare the total, not just the headline.\n\nThree. When can my own inspector come in? A new home can still have mistakes, and it's easiest to fix them before you move in.\n\nFour. What happens if the home is finished late? Read that part of the contract slowly.\n\nFive. What will the taxes and HOA dues look like after the first year?\n\nAnd here's the big tip. Bring your own agent on your first visit. Many builders want your agent registered from day one, and if you skip that step, you may be on your own.\n\nI keep a list of new homes where concessions are being offered. Book a free call and I'll walk you through it. The link is on my channel.",
+c:["Buying a new home from a builder in Arizona? Ask these five questions before you sign, and bring your own agent on your first visit.","1. What's included and what's an upgrade?\n2. Are there concessions, and what are the conditions?\n3. When can my inspector come in?\n4. What if it's finished late?\n5. What will taxes and HOA dues be after year one?"],
+v:"Avatar over new-home footage without builder logos. Question cards slide in one at a time.",tags:["#NewConstruction","#HomeBuyingTips","#ArizonaRealEstate","#NewHome","#PhoenixRealEstate","#Shorts"],
+page:["New homes offering concessions","https://valleerealty.com/new-construction-offering-concessions"],next:"Price Reduced: Good Deal or Red Flag?",l:"rec",why:"Concessions vary by builder and loan. Don't name a builder or quote amounts. Get ORM's approval if you add anything about builder financing."});
+add("ytc","2027-01-15",{t:"What a price reduction really tells you",q:"Is a price reduction a good sign or a bad sign?",
+title:"Price Reduced: Good Deal or Red Flag?",os:"PRICE REDUCED. NOW WHAT?",
+s:"Price reduced. Two words that make every buyer lean in. But is it a good deal, or a red flag?\n\nHere's how I read it.\n\nFirst, look at when it dropped. A cut in the first few weeks usually means the home started too high. A cut after months on the market tells a different story.\n\nSecond, look at how many times. One reduction is an adjustment. Four reductions means somebody's chasing the market.\n\nThird, look at what it's compared to. A lower price isn't a low price. Check what similar homes nearby actually sold for.\n\nFourth, look for a contract that fell apart. If the home was pending and came back, ask why. Sometimes a buyer simply changed their mind. Sometimes an inspection found something.\n\nThen have your agent call and ask one simple question. What matters most to the seller right now? You'd be surprised how often the answer is something other than price.\n\nA price cut isn't a reason to buy. It's a reason to ask better questions.\n\nI keep a running list of price reductions across Arizona. If you want a second opinion on one, book a free call. The link is on my channel.",
+c:["A price cut can be a great opening or a warning sign. Here's how to tell the difference before you write an offer: when it dropped, how many times, what similar homes sold for, and whether a contract fell through."],
+v:"Avatar to camera with a simple price-history timeline graphic. Use made-up markers with no dollar figures.",tags:["#HomeBuyingTips","#PriceReduced","#ArizonaRealEstate","#HouseHunting","#Shorts"],
+page:["Current price reductions","https://valleerealty.com/price-reduced-listings"],next:"Sell Your Flagstaff Home Now or Wait for Spring?",l:"rec",why:"Don't feature a specific listing without crediting its broker. Include the broker name."});
+add("ytc","2027-01-18",{t:"Sell now or wait for spring?",q:"Should I sell my house now or wait until spring?",
+title:"Sell Your Flagstaff Home Now or Wait for Spring?",os:"SELL NOW OR WAIT?",
+s:"Everyone says wait for spring to sell your house. Sometimes that's right. Sometimes it costs you.\n\nHere's the case for now. In winter, there are often fewer homes for sale, so yours has less competition. And the people touring homes in the snow tend to be serious about it.\n\nHere's the case for spring. More buyers are usually looking. The yard looks better. The roads are clear. But more sellers show up too.\n\nSo don't ask which season is best. Ask these three questions.\n\nIs the house ready? If it needs paint and repairs, use the winter to do them.\n\nDo you know where you're going next? Selling is much less stressful when you've got an answer.\n\nAnd does your home shine in winter, or in summer? A cabin with a wood stove and snow on the pines can look its best right now. A home with a big garden might want to wait.\n\nIf you do list in winter, use photos from every season, keep the path shoveled, and leave the lights on.\n\nWant to know what your timing looks like? Book a free call and we'll talk it through. The link is on my channel.",
+c:["Should you sell your Northern Arizona home now or wait for spring? Here's the case for each, and three questions that will settle it for you.","Is the house ready? Do you know where you're going next? Does your home look its best in snow or in sun?"],
+v:"Split screen: the same style of home in snow and in summer. Avatar in the corner.",tags:["#SellYourHome","#HomeSellingTips","#FlagstaffRealEstate","#ArizonaRealEstate","#Shorts"],
+page:["Get a free home value estimate","https://valleerealty.com/evaluation"],next:"Online Home Value vs. What Your Home Is Really Worth",l:"rec",why:"Market timing. Keep 'often' and 'usually'. No statistics unless they're sourced and dated."});
+add("ytc","2027-01-20",{t:"Online estimate vs. real market value",q:"How accurate are online home value estimates?",
+title:"Online Home Value vs. What Your Home Is Really Worth",os:"IS YOUR ONLINE ESTIMATE RIGHT?",
+s:"You typed your address into a website, and it gave you a number. Should you trust it?\n\nTrust it as a starting point. Here's why it can miss.\n\nThat estimate comes from public records and nearby sales. It doesn't know you remodeled the kitchen. It doesn't know the house next door sold low because of a bad foundation. And it can't see your view.\n\nIt gets even harder in places like Flagstaff and Munds Park, where a cabin and a custom home can sit on the same street.\n\nSo here's how to get closer to the real number.\n\nOne. Get the free online estimate. Now you have a ballpark.\n\nTwo. Make a list of everything you've improved, with the year you did it. Roof, furnace, windows, kitchen.\n\nThree. Ask an agent for a market analysis. They'll compare your home with similar ones that recently sold, and adjust for the differences.\n\nAnd be careful with anyone who gives you the highest number just to win your business. Ask to see the sales behind it.\n\nYou can get a free estimate on my website today. If you want the second number, book a call and I'll put it together. The link is on my channel.",
+c:["Online home value estimates are a starting point. Here's why they can miss, and three steps to get closer to what buyers may really pay.","1. Get the free online estimate\n2. List your improvements with dates\n3. Ask for a market analysis with real sales behind it","A market analysis is not an appraisal."],
+v:"Avatar to camera. On-screen checklist of what an estimate can't see: kitchen, roof, view, condition.",tags:["#HomeValue","#SellYourHome","#HomeSellingTips","#FlagstaffRealEstate","#Shorts"],
+page:["Get a free home value estimate","https://valleerealty.com/evaluation"],next:"7 Winter Jobs That Protect a Mountain Home",l:"rec",why:"Don't promise a sale price. Keep 'a market analysis is not an appraisal'. Don't name a competing website."});
+add("ytc","2027-01-22",{t:"7 winter jobs for a mountain home",q:"How do I protect my cabin or mountain home in winter?",
+title:"7 Winter Jobs That Protect a Mountain Home",os:"7 JOBS. ONE SATURDAY.",
+s:"If you own a home in the mountains, here are seven winter jobs that can save you a lot of money. Most take ten minutes.\n\nOne. Find your main water shutoff and make sure it turns. Don't learn this during a flood.\n\nTwo. Disconnect every garden hose. Water left in the line can freeze and split the pipe inside your wall.\n\nThree. Change the furnace filter. A clogged one makes the whole system work harder.\n\nFour. After a big storm, clear the snow away from your vents, your gas meter and your doors.\n\nFive. Look up at the roof edge. If you see thick ice, call a professional. Please don't climb up there with a shovel.\n\nSix. Test your smoke and carbon monoxide alarms, especially if you burn wood.\n\nSeven. If the place sits empty, leave the heat on low, open the cabinet doors under the sinks, and ask someone to check in after a hard freeze.\n\nI live in an A-frame in Northern Arizona, so this is my Saturday too.\n\nI put a full home maintenance plan on my website, free for anyone. You'll find the link on my channel.",
+c:["Own a cabin or a home in the mountains? Here are seven quick winter jobs that help prevent burst pipes, roof trouble and furnace failure.","1. Find the water shutoff\n2. Disconnect hoses\n3. Change the furnace filter\n4. Clear vents, gas meter and doors\n5. Check the roof edge from the ground\n6. Test alarms\n7. Prep an empty cabin"],
+v:"Real phone clips of each job at Michael's own place if possible. Counter from 1 to 7.",tags:["#HomeMaintenance","#CabinLife","#FlagstaffAZ","#MundsPark","#WinterTips","#Shorts"],
+page:["Free home maintenance plan","https://valleerealty.com/home-maintenance-plan"],next:"Flagstaff Airbnb Rules: Check This Before You Buy",l:"none",why:"Homeowner tips. Keep the safety line about staying off the roof."});
+add("ytc","2027-01-25",{t:"Short-term rental rules before you buy",q:"Do you need a license for an Airbnb in Flagstaff?",
+title:"Flagstaff Airbnb Rules: Check This Before You Buy",os:"CHECK THIS BEFORE YOU BUY AN STR",
+s:"You found the perfect cabin for a short-term rental. Before you write an offer, answer one question. Whose rules does it follow?\n\nThis is where people get in trouble, so let's make it simple.\n\nIf the home is inside Flagstaff city limits, the city requires a short-term rental license. There are also requirements for things like insurance, safety and contact information.\n\nIf it's outside city limits, like Munds Park, you're looking at Coconino County's rules.\n\nThen there's the layer people forget. An HOA, or old deed restrictions, can limit rentals even where the city or county allows them.\n\nAnd don't skip taxes. Arizona has registration and lodging tax requirements for short-term rentals.\n\nSo here's my order. Address first. Rules second. Numbers third. Furniture last.\n\nRules and fees change, so always confirm with the city or county for that exact address before you commit.\n\nI wrote a book called How to Be a Short-Term Rental Tycoon, and the lesson I repeat most is this one. A great property in the wrong place is just an expensive second home.\n\nIf you want help checking an address, book a free call. The link is on my channel.",
+c:["Buying a short-term rental in Flagstaff or Munds Park? Check whose rules apply before you write an offer: city license, county rules, HOA or deed restrictions, and state tax registration.","Rules and fees change. Confirm with the city or county for the exact address. Rental income is not guaranteed."],
+v:"Avatar beside a simple stacked graphic: CITY, COUNTY, HOA, TAXES. Hold up the book in the last ten seconds if filming for real.",tags:["#ShortTermRental","#AirbnbHost","#FlagstaffRealEstate","#RealEstateInvesting","#MundsPark","#Shorts"],
+page:["Short-term rentals for sale","https://valleerealty.com/short-term-rentals-for-sale"],next:"Arizona Casitas: 5 Questions Before You Buy",l:"rec",why:"No income or occupancy claims. Recheck Flagstaff and Coconino County rules the week this posts. Not legal advice."});
+add("ytc","2027-01-27",{t:"Casitas and guest houses in Arizona",q:"Can I rent out a casita in Arizona?",
+title:"Arizona Casitas: 5 Questions Before You Buy",os:"BUYING A HOME WITH A CASITA?",
+s:"A home with a casita sounds like a dream. Room for guests. Room for a parent. Maybe some rental income. But ask these five questions first.\n\nOne. Was it permitted? Ask for the paperwork. If it was built without permits, you could inherit the problem.\n\nTwo. What can you use it for? Arizona passed a law requiring larger cities to allow second units on many single-family lots. But cities still have their own details, and smaller towns and counties may be different.\n\nThree. Can you rent it short term? For some newer casitas, the owner has to live on the property to do that. Check the rule for that address.\n\nFour. How is it connected? One electric meter or two? Is it on the same septic system, and was that system sized for both?\n\nFive. What does the HOA say? Even if the city says yes, the association may not.\n\nGet those answers in writing, and you'll know exactly what you're buying.\n\nHouse hacking, a guest suite, or a quiet office. It can work beautifully when you check first.\n\nI keep a page of Arizona homes with a second unit. Book a free call and we'll go through it. The link is on my channel.",
+c:["Thinking about a home with a casita or guest house? Ask these five questions before you buy: permits, allowed use, short-term rental rules, utilities and HOA restrictions.","Rules vary by city, county and property. Rental income is not guaranteed."],
+v:"Avatar over footage of a detached guest house. Five question cards.",tags:["#Casita","#ADU","#ArizonaRealEstate","#HouseHacking","#GuestHouse","#Shorts"],
+page:["Homes with a second unit","https://valleerealty.com/adu-properties"],next:"Buying a Duplex? Check These 5 Numbers First",l:"rec",why:"Zoning and legal topic. Keep 'check the rule for that address'. No income figures."});
+add("ytc","2027-01-29",{t:"5 numbers to check before buying a duplex",q:"How do I know if a duplex is a good investment?",
+title:"Buying a Duplex? Check These 5 Numbers First",os:"5 NUMBERS BEFORE YOU BUY",
+s:"A duplex can look great on paper. So before you write an offer, check these five numbers.\n\nOne. What the units rent for today. Not what the listing says they could rent for. Ask for the actual leases.\n\nTwo. The real expenses. Taxes, insurance, utilities, snow removal, repairs. Ask for twelve months of bills, not an estimate.\n\nThree. Vacancy. Every rental sits empty sometimes. Build in at least a month and see if you can still sleep.\n\nFour. The big repairs. How old are the roofs, the furnaces and the water heaters? With two units, they can fail in pairs. Ask me how I know.\n\nFive. Your exit. If you had to sell in a few years, who would buy it? If you can't answer that, slow down.\n\nI've bought more than fifty houses. The ones I regret had one thing in common. I believed the seller's numbers instead of checking my own.\n\nRental income is never guaranteed, so leave yourself room.\n\nIf you'd like a second set of eyes on a property, book a free call. We'll go through all five together. The link is on my channel.",
+c:["Before you buy a duplex, triplex or fourplex, check these five numbers: current rent, real expenses, vacancy, big repairs and your exit plan.","Rental income is not guaranteed. This is general education, not investment advice."],
+v:"Avatar to camera. Clipboard-style checklist fills in as he talks. No dollar figures.",tags:["#Duplex","#RealEstateInvesting","#MultiFamily","#RentalProperty","#ArizonaRealEstate","#Shorts"],
+page:["Multi-family properties for sale","https://valleerealty.com/multi-family-properties-for-sale"],next:"Buying a Home in 2027? Do These 5 Things in January",l:"rec",why:"No income or return figures. Michael must confirm the 'ones I regret' and 'ask me how I know' lines are true for him, or cut them."});
+
+/* ================= YOUTUBE B2B · Tue, Thu ================= */
+add("ytb","2027-01-05",{t:"Plan a month of content in one hour with AI",q:"How can real estate agents use AI to create content?",
+title:"Agents: Plan a Month of Content in One Hour With AI",os:"ONE HOUR. ONE MONTH OF CONTENT.",
+s:"Agents, if posting feels like a second job, try this. One hour, one month of content.\n\nStart with questions, not ideas. Open your texts and emails from last month. Copy out every question a client asked you. You'll probably find ten.\n\nNow give that list to an AI tool with one instruction. Turn each question into a short script, in plain language, for a buyer in my market.\n\nThen do the part AI can't. Add one real thing to each script. A street you know. A mistake you made. Something a client said, with their permission.\n\nThat's what makes people trust you. Without it, you sound like everybody else.\n\nNext, batch it. Record or produce everything in one sitting. Then schedule it, so a busy week doesn't end your streak.\n\nLast step, and it matters. Read every word before it goes out. AI can get facts wrong, and it doesn't know fair housing rules the way you do. Your name is on it.\n\nI'm making this my year of consistency, so I'm running this same system myself.\n\nIf you want to see how mine is set up, book a call. The link is on my channel.",
+c:["A simple system for real estate agents who want to post consistently without living on social media.","1. Pull the real questions clients asked you last month\n2. Turn each one into a script with AI\n3. Add one true local detail or story\n4. Batch and schedule\n5. Fact-check and fair-housing-check every word"],
+v:"Avatar to camera with a screen recording of a question list becoming scripts. Blur any client names.",tags:["#RealEstateAgent","#AIForRealtors","#RealEstateMarketing","#ContentPlan","#Shorts"],next:"Agents: A 5-Touch Follow-Up That Doesn't Feel Pushy",l:"none",why:"Marketing education. No client details without permission."});
+add("ytb","2027-01-07",{t:"A 5-touch follow-up plan",q:"How often should I follow up with real estate leads?",
+title:"Agents: A 5-Touch Follow-Up That Doesn't Feel Pushy",os:"STOP SENDING 'JUST CHECKING IN'",
+s:"Agents, please stop sending the words just checking in. It asks for something and gives nothing.\n\nHere's a five-touch follow-up that people actually answer.\n\nTouch one, right away. Reply quickly with one easy question. Are you looking for yourself, or as an investment?\n\nTouch two, the next day. Send one useful thing. A home that fits, or an answer to something they mentioned.\n\nTouch three, a few days later. Send a short video. Say their first name. Keep it under thirty seconds.\n\nTouch four, the next week. Share what changed. A price drop, a new listing, a new rule. Now you're a source, not a salesperson.\n\nTouch five, about two weeks in. Make it easy to say no. Something like, it seems like the timing isn't right, so I'll stop here unless you'd like me to keep an eye out. That one gets the most honest replies.\n\nThen move them to a monthly note, and keep showing up.\n\nAlways honor opt-outs and do-not-call rules. Good follow-up starts with permission.\n\nWant the word-for-word version? Comment FOLLOW and I'll send it to you.",
+c:["Five follow-up messages for real estate leads that give before they ask. Replace 'just checking in' with something people want to open.","Always honor opt-outs, consent and do-not-call rules."],
+v:"Avatar beside a phone mockup. One message bubble appears per touch.",tags:["#RealEstateAgent","#LeadFollowUp","#RealtorTips","#RealEstateLeads","#Shorts"],kw:"FOLLOW",next:"Agents: Use LinkedIn Without Pitching Anyone",l:"none",why:"General sales education. Keep the opt-out line. If it's reused for loan leads, ORM's calling and texting rules apply."});
+add("ytb","2027-01-12",{t:"LinkedIn for agents without the pitch",q:"Can real estate agents get leads from LinkedIn?",
+title:"Agents: Use LinkedIn Without Pitching Anyone",os:"LINKEDIN ISN'T A BILLBOARD",
+s:"Most agents use LinkedIn like a billboard. Just listed. Just sold. Then they wonder why nobody calls.\n\nI've spent about ten years generating business on LinkedIn. Here's what I'd do if I were starting over today.\n\nFirst, fix your headline. Don't say Realtor at such and such company. Say who you help and how.\n\nSecond, choose one group. Relocating professionals. Local business owners. Nurses at the hospital. You can't connect with everybody, so pick people you'd enjoy helping.\n\nThird, connect with a reason. One line about why you're reaching out. No pitch.\n\nFourth, start a conversation. Ask about their work. Be curious. If you wouldn't say it at a coffee shop, don't type it.\n\nFifth, post twice a week. One helpful answer, and one real story.\n\nThen wait for the moment. At some point, somebody says, we've been thinking about moving. That's when you help.\n\nIt feels slow for about sixty days. Then people start coming to you, because you're the one who didn't pitch them.\n\nIf you want to see how I use automation without losing the human part, book a call. The link is on my channel.",
+c:["After about ten years of generating business on LinkedIn, here's how I'd start over as a real estate agent: fix the headline, choose one group, connect with a reason, start real conversations, and post twice a week."],
+v:"Avatar to camera with a before-and-after headline graphic.",tags:["#LinkedInTips","#RealEstateAgent","#SocialSelling","#RealtorTips","#Shorts"],next:"Should Real Estate Agents Get a Mortgage License?",l:"none",why:"Fair Housing: choose a group by job or interest, never by a protected class. No lead or income promises."});
+add("ytb","2027-01-14",{t:"Should agents get a mortgage license?",q:"Can a real estate agent also be a loan officer?",
+title:"Should Real Estate Agents Get a Mortgage License?",os:"AGENT + LOAN OFFICER?",
+s:"Can a real estate agent also be a loan officer? In many cases, yes. I'm both. But should you be? Ask yourself five questions first.\n\nOne. Are you curious about how loans work, or do you just want them to work? If the details bore you, this won't be fun.\n\nTwo. Do you have time to study? There's required education and a national exam.\n\nThree. Are you comfortable with rules? Advertising, disclosures, continuing education. It's part of every week.\n\nFour. How will you explain the two roles to a client? They need clear disclosures, and they're always free to choose any lender.\n\nFive. Why are you doing it? The best reason I've heard is wanting to understand the whole deal, so clients get fewer surprises.\n\nThat was mine. I got tired of watching a great purchase wobble at the end, and having no idea why.\n\nIt's real work, and it isn't for everyone. If you answered yes to most of those, it's worth a conversation.\n\nRules vary by state and by company, so check yours.\n\nIf you'd like to hear what the path looked like for me, book fifteen minutes. The link is on my channel.",
+c:["Thinking about adding a mortgage license to your real estate career? Ask yourself these five questions first.","Rules vary by state and company. Clients are always free to choose any lender. This is not an offer of employment and makes no claims about income."],
+v:"Avatar to camera. Five question cards. No money imagery.",tags:["#RealEstateAgent","#LoanOfficer","#MortgageLicense","#RealtorLife","#Shorts"],next:"Agents: What Sellers Really Want to Hear in Winter",l:"req",why:"Recruiting and licensing content. ORM approval before posting. No pay, earnings or program claims. Use the title Loan Officer only."});
+add("ytb","2027-01-19",{t:"Winning the winter listing conversation",q:"How do I convince a seller to list in winter?",
+title:"Agents: What Sellers Really Want to Hear in Winter",os:"'I'LL WAIT UNTIL SPRING'",
+s:"A homeowner tells you, we'll wait until spring. Most agents argue. Don't.\n\nTry this instead.\n\nSay, that might be the right call. What would you want to have done by then?\n\nNow they're telling you what's actually in the way. Maybe the bathroom isn't finished. Maybe they're nervous about where they'll go.\n\nWrite it down. Then offer a plan, not a push. Here's what we could do in January, here's February, and here's the week we'd be ready.\n\nYou've just become the person helping them get ready. And when spring comes, they're not interviewing five agents.\n\nThen show them both sides honestly. In winter there's often less competition. In spring there are often more buyers. Pull the actual numbers for their neighborhood and let them decide.\n\nOne more thing. Ask, what happens if it doesn't sell the way you hope? That question gets you the real worry, and almost nobody asks it.\n\nSellers don't want to be convinced. They want to feel certain.\n\nIf this helped, save it for your next listing appointment. And if you want to trade ideas, book a call. The link is on my channel.",
+c:["When a seller says 'we'll wait until spring,' don't argue. Here's a calmer conversation that turns a delay into a plan, and makes you the agent they call when it's time."],
+v:"Avatar to camera. Show the seller's line and the agent's reply as two chat bubbles.",tags:["#ListingAgent","#RealEstateAgent","#RealtorTips","#ListingAppointment","#Shorts"],next:"How to Get an NMLS License: The Steps for Agents",l:"none",why:"Sales education. Use real local MLS numbers if you add statistics, with the date."});
+add("ytb","2027-01-21",{t:"The steps to an NMLS license",q:"How do I become a loan officer as a real estate agent?",
+title:"How to Get an NMLS License: The Steps for Agents",os:"THE LICENSE, STEP BY STEP",
+s:"It's a question I hear from agents. What does it actually take to get a mortgage license? Here are the steps in plain English.\n\nStep one. Create an account with the NMLS. That's the national licensing system.\n\nStep two. Complete the pre-licensing education. The federal minimum is twenty hours, and some states ask for more.\n\nStep three. Pass the national exam. It's called the SAFE test. Plan to study. People do fail it.\n\nStep four. Complete the background check and the credit report authorization.\n\nStep five. Apply for your state license and connect with a licensed company that sponsors you.\n\nStep six. Keep it. There's continuing education and a renewal every year.\n\nHow long does it take? It depends on your schedule and your state, so be careful with anyone who promises you a date.\n\nBefore you start, talk to your broker. Some companies have rules about holding both licenses.\n\nRequirements can change, so check the NMLS website and your state regulator for the current list.\n\nI've been through it, and I'm happy to tell you what I'd do differently. Book fifteen minutes with me. The link is on my channel.",
+c:["The steps to a mortgage loan originator license, in plain English, for real estate agents who are curious.","1. NMLS account\n2. Pre-licensing education (20 hours is the federal minimum)\n3. SAFE exam\n4. Background check and credit report\n5. State application and company sponsorship\n6. Yearly renewal and continuing education","Requirements vary by state and can change. Check the NMLS and your state regulator."],
+v:"Avatar with a simple staircase graphic, one step lights up at a time.",tags:["#MortgageLicense","#NMLS","#LoanOfficer","#RealEstateAgent","#Shorts"],next:"Agents: Will AI Recommend You?",l:"req",why:"Licensing content. ORM approval before posting. Verify the steps on the NMLS site first. No pay or timeline promises."});
+add("ytb","2027-01-26",{t:"Getting found in AI search",q:"How do I get my real estate business to show up in ChatGPT?",
+title:"Agents: Will AI Recommend You?",os:"ASK AI ABOUT YOURSELF",
+s:"Try this tonight. Open an AI tool and type, who's a good real estate agent in your town? If your name doesn't come up, here's where to start.\n\nAI tools look for clear, consistent information in lots of places. So make it easy.\n\nFirst, match everything. Your name, company, phone number and service area should be the same on your website, your Google profile and every directory.\n\nSecond, answer real questions on your own site. Not ten tips for buyers. Something like, do homes in this town have septic? Specific beats general.\n\nThird, put the answer in the first two sentences. Then explain. That's easier for a person to read, and easier for a machine to quote.\n\nFourth, ask happy clients for reviews, and ask them to mention the town and what you helped with, in their own words.\n\nFifth, be known for something. Mine is short-term rentals in Northern Arizona. What's yours?\n\nNobody can promise you a spot in those answers. But the agents who show up tend to be the ones who are clear.\n\nI plan to check mine every quarter. Try it, and tell me in the comments what it said about you.",
+c:["Ask an AI tool to recommend an agent in your town. If you don't come up, start with these five steps: consistent details, specific local answers, answer-first pages, honest reviews and one clear specialty.","No one can guarantee placement in AI or search results."],
+v:"Screen recording of a neutral AI search, then a five-item checklist. Don't show or criticize other agents.",tags:["#RealEstateMarketing","#AISearch","#RealEstateAgent","#LocalSEO","#Shorts"],next:"Agents: 5 Things Investor Clients Expect You to Know",l:"none",why:"Marketing education. Keep 'nobody can promise you a spot'. Never offer anything in exchange for a review."});
+add("ytb","2027-01-28",{t:"Serving investor and rental buyers",q:"How do I work with real estate investors as an agent?",
+title:"Agents: 5 Things Investor Clients Expect You to Know",os:"DON'T LOSE THE INVESTOR CLIENT",
+s:"Investor clients can come back again and again. They can also leave after one bad answer. Here are five things they'll expect you to know.\n\nOne. The rental rules for the address. City, county and HOA. If you don't know, say, let me confirm that, and then do it.\n\nTwo. What similar places actually rent for. Pull it from real listings and leases, not from hope.\n\nThree. The boring expenses. Insurance, repairs, management, snow removal. Investors respect the agent who brings these up first.\n\nFour. Who to call. A property manager, an insurance agent, a contractor and a CPA. Give two or three names and let the client choose.\n\nFive. When to say no. Tell an investor, I wouldn't buy this one, and explain why. You may lose the sale. You'll keep the client.\n\nI own rentals myself, and that fifth one is the test I use on every agent I meet.\n\nYou don't have to be a financial advisor. In fact, don't try to be. Share facts, show your sources, and let them decide.\n\nIf you're building this side of your business, book a call and let's compare notes. The link is on my channel.",
+c:["Investor clients expect more than a showing. Here are five things to know before you take one on: rental rules, real rents, boring expenses, a referral list and when to say no.","Offer clients a choice of vendors and never accept anything of value for a settlement-service referral."],
+v:"Avatar to camera with a five-item checklist. Close on 'I wouldn't buy this one.'",tags:["#RealEstateAgent","#InvestorAgent","#RealEstateInvesting","#RealtorTips","#Shorts"],next:"Agents: Plan a Month of Content in One Hour With AI",l:"rec",why:"RESPA: give several vendor names, no referral perks. No income or return claims."});
+/* ================= TIKTOK · Mon to Fri ================= */
+add("tt","2027-01-04",{t:"The first move isn't an app",q:"What's the first step to buying a house?",os:"FIRST STEP TO BUYING? NOT THIS.",
+s:"The first step to buying a house isn't opening an app. It's one sheet of paper.\n\nWrite three things. Why you're moving. What you can comfortably spend each month. And the two areas you'd actually live in.\n\nThat's it.\n\nMost people skip this, look at sixty houses, and end up more confused than when they started.\n\nThe ones who write it down? They walk into a house and know in five minutes.\n\nI've bought more than fifty houses, and this is where I'd start every single time.\n\nComment PLAN and I'll send you the one-page version.",
+c:["What's the first step to buying a house? 📝 One sheet of paper.","✅ Why you're moving\n✅ What feels comfortable each month\n✅ The two areas you'd actually live in","💬 Comment PLAN and I'll send you the one-pager."],v:"Selfie video at a kitchen table with a real sheet of paper. Each line gets written on camera.",kw:"PLAN",tags:["#buyingahouse","#firsttimehomebuyer","#homebuyingtips","#arizonarealestate"],l:"rec",why:"Budget language only. No loan or payment figures. Include the broker name."});
+add("tt","2027-01-05",{t:"Ask these at an open house",q:"What questions should I ask at an open house?",os:"ASK THIS AT AN OPEN HOUSE",
+s:"Three questions to ask at an open house that most people never think of.\n\nOne. What would you fix first if you lived here? Then stop talking. The pause does the work.\n\nTwo. Has it been under contract before? If a deal fell apart, you want to know why.\n\nThree. What matters most to the seller besides price? Timing, a quick close, leaving the furniture.\n\nThat last one can win you the house.\n\nAnd one tip. Don't tell the host how much you love it. They work for the seller.\n\nSave this for the weekend.",
+c:["3 questions to ask at an open house 🏠","1️⃣ What would you fix first?\n2️⃣ Has it been under contract before?\n3️⃣ What matters to the seller besides price?","🔖 Save it for the weekend."],v:"Walk and talk outside a home. Number pops on screen with each question.",cta:"Save this for the weekend",tags:["#openhouse","#homebuyingtips","#househunting","#realestatetips"],l:"rec",why:"Get permission before filming at any listing. Include the broker name."});
+add("tt","2027-01-06",{t:"Look up: what roof ice can tell you",q:"What does ice on the edge of a roof mean?",os:"SEE THIS ICE? ASK ABOUT IT.",
+s:"If you're touring a house in the snow, look up before you go in.\n\nSee thick ice hanging along the edge of the roof? It looks pretty. It can also mean heat is leaking out of the attic, melting the snow, and freezing again at the edge.\n\nThat water has to go somewhere. Sometimes it goes inside.\n\nSo check the ceiling near the outside walls. Look for stains.\n\nIt doesn't mean don't buy it. It means ask your inspector to look closely at the attic and the roof.\n\nComment SNOW and I'll send you my winter tour checklist.",
+c:["Touring a house in winter? Look up first. ❄️","Thick ice on the roof edge can mean heat is escaping through the attic.","👀 Check the ceilings for stains\n🔎 Ask your inspector about the attic and roof","💬 Comment SNOW for my winter tour checklist."],v:"Real footage of an icy roof edge in Flagstaff or Munds Park. Arrow overlay in blue. Stay on the ground.",kw:"SNOW",tags:["#flagstaffaz","#homeinspection","#homebuyingtips","#winterhome"],l:"none",why:"General tip. Keep the inspector line."});
+add("tt","2027-01-07",{t:"What nobody tells you about Flagstaff",q:"What should I know before moving to Flagstaff?",os:"BEFORE YOU MOVE TO FLAGSTAFF",
+s:"Four things nobody tells you before you move to Flagstaff.\n\nOne. You're at about seven thousand feet. Give yourself a couple of weeks before you judge your fitness.\n\nTwo. The trains. They run right through town. Visit at night before you pick a street.\n\nThree. You'll own a snow shovel, and you'll have opinions about it.\n\nFour. The sun is strong up here, even in January. Decks and paint take a beating.\n\nStill want to come? Good. So did I, and I came from Washington State.\n\nWhat did I miss? Tell me in the comments.",
+c:["Moving to Flagstaff? 4 things nobody tells you 🌲","⛰️ The elevation is real\n🚂 You'll hear the trains\n❄️ You'll own a snow shovel\n☀️ The sun is strong all year","Locals, what did I miss? 👇"],v:"Fast cuts: downtown, train crossing from a safe distance, shovel, sunny deck.",cta:"Locals: what did I miss?",tags:["#flagstaff","#movingtoarizona","#flagstaffaz","#northernarizona"],l:"rec",why:"Fair Housing: climate and location facts only. Never describe residents."});
+add("tt","2027-01-08",{t:"Listing words, translated",q:"What do real estate listing terms really mean?",os:"LISTING WORDS, TRANSLATED",
+s:"Real estate listings, translated.\n\nCozy. Bring a tape measure.\n\nPotential. Bring a contractor.\n\nRustic. Ask about the plumbing.\n\nMotivated seller. Ask why.\n\nPriced to sell. Okay, compared to what?\n\nAnd my favorite. As is. That means the seller may not want to make repairs. It doesn't mean you should skip the inspection.\n\nAgents, don't be mad. We've all written one.\n\nDrop the best listing phrase you've ever seen. I'll translate it.",
+c:["Listing words, translated 😂","Cozy = bring a tape measure\nPotential = bring a contractor\nRustic = ask about the plumbing\nAs is = still get the inspection","Drop the best listing phrase you've seen and I'll translate it 👇"],v:"Quick-cut comedy. The listing word on screen, then a beat, then Michael's translation. Use no real listings.",cta:"Drop a phrase and I'll translate it",tags:["#realestatehumor","#househunting","#realtorlife","#homebuying"],l:"rec",why:"Humor only. Don't show or mock an actual listing."});
+add("tt","2027-01-11",{t:"Assumable loan in 40 seconds",q:"Can I take over a seller's mortgage?",os:"TAKE OVER THE SELLER'S LOAN?",
+s:"Yes, sometimes you can take over the seller's home loan. It's called an assumable mortgage. Here's the quick version.\n\nIt usually works with FHA, VA and USDA loans. Most conventional loans, no.\n\nYou still have to qualify. The loan servicer has to approve you.\n\nAnd here's the catch. If the house costs more than what's left on the loan, you cover the difference. That's the part that surprises people.\n\nSo it's not a magic trick. It's a question worth asking.\n\nComment ASSUME and I'll send you my list of questions to ask the seller.",
+c:["Can you take over a seller's mortgage? Sometimes. 🔑","✅ Usually FHA, VA and USDA loans\n✅ You have to qualify\n⚠️ You cover the gap between the price and the loan balance","💬 Comment ASSUME for the questions to ask."],v:"Michael on camera. A simple block graphic shows LOAN BALANCE and THE GAP with no numbers.",kw:"ASSUME",tags:["#assumablemortgage","#homebuyingtips","#valoan","#firsttimehomebuyer"],l:"req",why:"Loan content. ORM approval before posting. No rates, payments or amounts."});
+add("tt","2027-01-12",{t:"The model home trap",q:"Do new homes come with the upgrades in the model?",os:"THE MODEL HOME TRAP",
+s:"That model home you love? Ask one question before you fall any harder.\n\nWhich of these things are upgrades?\n\nThe counters. The flooring. The lighting. The big glass door. In a lot of model homes, half of what you're admiring costs extra.\n\nSo do this. Take the included features sheet and walk room by room with a pen. Circle everything that isn't on it.\n\nNow you're looking at the house you'd actually get.\n\nAnd bring your own agent on the first visit. The one inside works for the builder.\n\nSave this before you go.",
+c:["The model home trap 🏡","Before you fall in love, ask which features are upgrades.","🖊️ Take the included features sheet\n🚶 Walk room by room\n⭕ Circle what isn't on it","🔖 Save this before you tour."],v:"Point at features in a home Michael has permission to film. An UPGRADE? tag pops up on each one.",cta:"Save this before you tour",tags:["#newconstruction","#modelhome","#homebuyingtips","#phoenixrealestate"],l:"rec",why:"Don't name or show a builder's branding. Include the broker name."});
+add("tt","2027-01-13",{t:"Ask for this instead of a lower price",q:"What are seller concessions?",os:"DON'T JUST ASK FOR A LOWER PRICE",
+s:"Everyone asks for a lower price. Sometimes there's a better question.\n\nAsk what the seller could help with.\n\nMaybe it's a repair. Maybe it's a home warranty. Maybe it's leaving the washer and dryer. In some deals, it's help with closing costs.\n\nThose are called concessions. For some sellers, that's easier to say yes to than a price cut.\n\nHow much is allowed depends on your loan and the deal, so ask your agent and your lender first.\n\nI keep a list of homes where sellers are offering concessions. Comment DEAL and I'll send it over.",
+c:["Don't just ask for a lower price 🤝","Sellers can sometimes help with:\n🔧 Repairs\n📄 Closing costs\n🧺 Appliances\n🛡️ A home warranty","Limits depend on your loan and the deal.","💬 Comment DEAL for the list of homes offering concessions."],v:"Michael on camera. A checklist builds beside him, clear of his face.",kw:"DEAL",tags:["#homebuyingtips","#sellerconcessions","#negotiation","#arizonarealestate"],l:"rec",why:"Mentions closing costs and loan limits in general terms. A quick ORM look is recommended. No amounts."});
+add("tt","2027-01-14",{t:"Seller financing, explained simply",q:"What is seller financing and is it safe?",os:"THE SELLER IS THE BANK?",
+s:"What if the seller was the bank? That's seller financing.\n\nInstead of a traditional lender, you make payments to the person who sold you the house, under terms you both sign.\n\nWhy would a seller do that? Some like steady payments. Some have a property that's hard to finance.\n\nBut go slowly. Get a real estate attorney. Get a title search. Find out if there's already a loan on the property. And know exactly what happens if you miss a payment, or if the full balance comes due.\n\nIt can work. It's also where people get hurt when they skip the paperwork.\n\nComment SELLER for my question list.",
+c:["What is seller financing? 🏦 The seller acts like the bank.","Before you sign:\n⚖️ Hire a real estate attorney\n🔎 Get a title search\n📄 Ask about any existing loan\n⏰ Know when the balance is due","💬 Comment SELLER for my question list."],v:"Michael on camera. SELLER = BANK? flips on screen in the first second.",kw:"SELLER",tags:["#sellerfinancing","#creativefinance","#realestateinvesting","#homebuyingtips"],l:"req",why:"Financing content from a licensed Loan Officer. ORM approval before posting. No terms or figures. Keep the attorney line."});
+add("tt","2027-01-15",{t:"Three reasons a price drops",q:"Why do house prices get reduced?",os:"PRICE DROPPED. HERE'S WHY.",
+s:"The price just dropped on a house you like. There are usually three reasons.\n\nReason one. It started too high. Good news. Now it's just a normal price.\n\nReason two. The seller's life changed. New job, new timeline. They may care more about certainty than squeezing out every dollar.\n\nReason three. Somebody found something. Maybe an inspection. That's the one you need to ask about.\n\nSo before you write an offer, have your agent call and ask, what changed?\n\nTwo words. They can tell you everything.\n\nFollow along if you're house hunting this year.",
+c:["The price dropped. Why? 📉","1️⃣ It started too high\n2️⃣ The seller's timing changed\n3️⃣ Somebody found something","Have your agent ask two words: what changed?"],v:"Phone in hand, reacting to a price alert. Blur the listing. Numbers pop up.",cta:"Follow for more house-hunting tips",tags:["#pricereduced","#househunting","#homebuyingtips","#realestatetips"],l:"rec",why:"Don't show an identifiable listing. Include the broker name."});
+add("tt","2027-01-18",{t:"Is spring really the best time to sell?",q:"When is the best time to sell a house?",os:"WAIT FOR SPRING? MAYBE NOT.",
+s:"Everybody tells you to sell in spring. So guess when everybody else is selling?\n\nSpring.\n\nMore buyers, sure. Also more houses sitting right next to yours.\n\nIn winter there's often less competition. And someone who'll tour your house in the snow isn't there for fun.\n\nDoes that mean list tomorrow? Not always. If your house needs work, use the winter to fix it.\n\nBut if it's ready, don't wait just because the calendar said so.\n\nComment VALUE and I'll send you a link to check your home's estimate, free.",
+c:["Is spring really the best time to sell? 🌷","Spring = more buyers AND more sellers\nWinter = often less competition","If the house is ready, it's worth a look now.","💬 Comment VALUE for a free estimate link."],v:"Michael outdoors in the snow. Split graphic SPRING and WINTER.",kw:"VALUE",tags:["#sellingahouse","#homesellingtips","#flagstaffaz","#realestatetips"],l:"rec",why:"Keep 'often' and 'not always'. No market statistics unless sourced and dated."});
+add("tt","2027-01-19",{t:"5-minute showing prep",q:"How do I get my house ready for a showing fast?",os:"SHOWING IN 20 MINUTES?",
+s:"You just got a text. Showing in twenty minutes. Here's the five-minute version.\n\nMinute one. Every light on. Every blind open.\n\nMinute two. Kitchen counters clear. Everything goes in the dishwasher. Even the clean stuff.\n\nMinute three. Toilet lids down, fresh towel out.\n\nMinute four. Grab a laundry basket, sweep up the clutter, and put it in your car.\n\nMinute five. Set the heat somewhere comfortable, take the dog, and leave.\n\nThat last one's important. Buyers can't picture living there if you're standing in the hallway.\n\nSend this to someone who's about to sell.",
+c:["Showing in 20 minutes? Do this in 5 ⏱️","💡 Lights on, blinds open\n🍽️ Counters clear\n🚽 Lids down, fresh towel\n🧺 Clutter in a basket, basket in the car\n🐶 Take the dog and go","📩 Send this to someone who's about to sell."],v:"Speed-run video at home with a countdown timer. Fast cuts and a tick sound.",cta:"Send this to someone who's selling",tags:["#homesellingtips","#sellingahouse","#homestaging","#homehacks"],l:"none",why:"Home prep tips only."});
+add("tt","2027-01-20",{t:"Why your online estimate is off",q:"Why is my online home estimate wrong?",os:"YOUR HOUSE ESTIMATE IS A GUESS",
+s:"That website says your house is worth a certain number. Here's what it doesn't know.\n\nIt doesn't know you redid the kitchen.\n\nIt doesn't know about the view.\n\nIt doesn't know your neighbor sold cheap to his cousin.\n\nIt's math from a distance. Useful, but it's never been inside your house.\n\nSo use it as a ballpark. Then have a real person compare your home with what actually sold nearby.\n\nAnd if an agent gives you a number way higher than everyone else's, ask to see the sales behind it.\n\nWhat did your estimate get wrong? Tell me.",
+c:["Your online home estimate is a ballpark 🏟️","It doesn't know:\n🍳 You redid the kitchen\n🏔️ You have a view\n🤝 Your neighbor sold to his cousin","What did yours get wrong? 👇"],v:"Green-screen style over a generic estimate graphic. Don't show a real site or logo.",cta:"What did your estimate get wrong?",tags:["#homevalue","#sellingahouse","#homesellingtips","#realestatetips"],l:"rec",why:"Don't name or criticize a competing website. No price promises."});
+add("tt","2027-01-21",{t:"Before you leave the cabin empty",q:"How do I keep cabin pipes from freezing?",os:"LEAVING THE CABIN? DO THIS.",
+s:"Leaving your cabin empty this week? Do these four things before you lock the door.\n\nOne. Leave the heat on low. Don't turn it off.\n\nTwo. Open the cabinet doors under the sinks so warm air can reach the pipes.\n\nThree. Shut off the main water if nobody's coming back for a while. If you have fire sprinklers or a boiler, ask a plumber first.\n\nFour. Give a neighbor a key and your phone number.\n\nA frozen pipe doesn't flood the house when it freezes. It floods when it thaws, and nobody's there.\n\nSend this to someone with a cabin.",
+c:["Leaving the cabin empty? Do this first 🥶","🌡️ Heat on low\n🚪 Open the cabinets under the sinks\n🚰 Shut off the main water\n🔑 Give a neighbor a key","📩 Send this to someone with a cabin."],v:"Real clips at Michael's A-frame: thermostat, cabinets, shutoff, key.",cta:"Send this to a cabin owner",tags:["#cabinlife","#frozenpipes","#hometips","#flagstaffaz"],l:"none",why:"Homeowner tip. Keep the plumber line."});
+add("tt","2027-01-22",{t:"Don't renovate this before you sell",q:"What should I not fix before selling my house?",os:"DON'T RENOVATE THIS",
+s:"Selling this year? Please don't do a full kitchen remodel first.\n\nYou may not get it all back, and the buyer might hate your tile.\n\nHere's what I'd do instead. I've bought more than fifty houses, and buyers notice the small stuff.\n\nFresh neutral paint. New light bulbs, all the same color. Fix the dripping faucet and the door that sticks. Clean the windows. Clean everything.\n\nThen stop.\n\nBefore you spend on anything big, have someone show you what buyers near you actually pay for.\n\nComment PREP and I'll send you the fix it or skip it list.",
+c:["Selling this year? Skip the big remodel 🛑","Do this instead:\n🎨 Neutral paint\n💡 Matching bulbs\n🔧 Fix the drips and sticky doors\n🧽 Deep clean","💬 Comment PREP for the fix it or skip it list."],v:"Hammer in hand, about to start, then Michael stops himself. Checklist follows.",kw:"PREP",tags:["#homesellingtips","#sellingahouse","#renovation","#homeimprovement"],l:"rec",why:"Results vary, so keep 'may'. Include the broker name."});
+add("tt","2027-01-25",{t:"The view doesn't matter if you can't rent it",q:"Can I Airbnb a house in Flagstaff?",os:"GREAT VIEW. CAN YOU RENT IT?",
+s:"Gorgeous cabin. Hot tub. Mountain view. And you're not allowed to rent it by the night.\n\nIt happens. Someone buys first and checks later.\n\nSo here's the order. Is it inside Flagstaff city limits? You'll need a city license. Outside? Look at the county's rules. Then read the HOA documents and the deed restrictions, because they can say no even when the city says yes.\n\nDo it for the exact address. Do it before the offer.\n\nI wrote a book on short-term rentals, and this is still the first page of my checklist.\n\nComment STR and I'll send it.",
+c:["Before you buy an Airbnb in Flagstaff 🏔️","1️⃣ City or county?\n2️⃣ License or permit?\n3️⃣ HOA and deed restrictions?\n4️⃣ Then the numbers","Rental income isn't guaranteed. Rules change, so confirm for the exact address.","💬 Comment STR for my checklist."],v:"Michael outside a cabin, holding the book. The big reveal line lands on a hard cut.",kw:"STR",tags:["#shorttermrental","#airbnb","#flagstaffaz","#realestateinvesting"],l:"rec",why:"No income claims. Recheck city and county rules the week this posts."});
+add("tt","2027-01-26",{t:"The casita question that matters",q:"Is an unpermitted casita a problem?",os:"ASK THIS BEFORE YOU BUY A CASITA",
+s:"House with a casita in the back? Ask this before anything else.\n\nWas it permitted?\n\nIf the answer is, I think so, that's not an answer. Ask for the permit number, or call the city or county and look it up yourself.\n\nWhy does it matter? Without permits, you could have trouble with insurance, with renting it, or with selling it later. And the fix could land on you.\n\nPermitted casita? Fantastic. Guests, an office, maybe a renter if the rules allow.\n\nComment CASITA and I'll send you five questions to ask.",
+c:["Buying a house with a casita? Ask this first 🏡","Was it permitted?","'I think so' is not an answer.","📞 Look it up with the city or county\n📄 Get the permit number","💬 Comment CASITA for 5 questions to ask."],v:"Michael in front of a small guest house or shed. PERMIT? stamp graphic in blue.",kw:"CASITA",tags:["#casita","#adu","#arizonarealestate","#househacking"],l:"rec",why:"General guidance. Point people to the city or county. No legal advice."});
+add("tt","2027-01-27",{t:"How I size up a rental in 60 seconds",q:"How do you quickly analyze a rental property?",os:"MY 60-SECOND RENTAL TEST",
+s:"Here's how I size up a rental in sixty seconds.\n\nFour numbers. What it rents for today. What it costs to run. What the next big repair is. And what happens if it sits empty for a month.\n\nIf I don't have all four, I don't have a deal. I have a story.\n\nSellers love to tell you what it could rent for. I want to see the lease.\n\nAnd if the only way it works is a perfect year, I walk.\n\nRental income is never guaranteed. So leave yourself room to breathe.\n\nComment NUMBERS for my one-page worksheet.",
+c:["My 60-second rental test ⏱️","1️⃣ What it rents for today\n2️⃣ What it costs to run\n3️⃣ The next big repair\n4️⃣ One empty month","Rental income is never guaranteed.","💬 Comment NUMBERS for the worksheet."],v:"A real 60-second timer on screen. Michael ticks four items on his fingers.",kw:"NUMBERS",tags:["#realestateinvesting","#rentalproperty","#investingtips","#duplex"],l:"rec",why:"No figures or return claims. General education only."});
+add("tt","2027-01-28",{t:"Rental owners: find these before tax time",q:"What records do I need for a rental property at tax time?",os:"RENTAL OWNERS: FIND THESE NOW",
+s:"If you own a rental, find these five things before you sit down with your CPA.\n\nYour closing statement from when you bought it.\n\nReceipts for repairs and improvements, in two separate piles. They can be treated differently.\n\nYour insurance, property tax and HOA bills.\n\nThe days you rented it, and the days you used it yourself.\n\nAnd your mileage.\n\nI'm not a CPA, and this isn't tax advice. But I own rentals, and walking in organized makes that a much better meeting.\n\nComment TAX and I'll send you my free Real Estate Tax Strategy Playbook.",
+c:["Rental owners, find these before tax time 🗂️","✅ Closing statement\n✅ Repairs and improvements (separate piles)\n✅ Insurance, taxes, HOA\n✅ Rental days and personal days\n✅ Mileage","Not tax advice. Talk with your CPA.","💬 Comment TAX for the free Playbook."],v:"Messy desk to clean folders. Each document drops into place.",kw:"TAX",tags:["#taxseason","#rentalproperty","#realestateinvesting","#landlordtips"],l:"rec",why:"Tax topic. Keep 'not a CPA' and 'not tax advice'. Broker review recommended. Confirm the Playbook link works first."});
+add("tt","2027-01-29",{t:"Which one are you in 2027?",q:"Am I ready to buy, sell or invest this year?",os:"WHICH ONE ARE YOU?",
+s:"January's over. So which one are you?\n\nOne. You're buying this year, and you've got a plan.\n\nTwo. You're buying this year, and you do not have a plan.\n\nThree. You're thinking about selling, but you keep saying spring.\n\nFour. You want a rental, and you've watched two hundred videos about it.\n\nFive. You're just here for the snow.\n\nTell me your number in the comments and I'll give you one next step. A real one, not a sales pitch.\n\nAnd if you're a two, don't worry. Most people are.",
+c:["January's over. Which one are you? 👇","1️⃣ Buying, have a plan\n2️⃣ Buying, no plan\n3️⃣ Selling... in spring... probably\n4️⃣ Want a rental, still watching videos\n5️⃣ Here for the snow","Drop your number and I'll reply with one next step."],v:"Michael outdoors, counting on his fingers. Reply to comments with video next week.",cta:"Drop your number in the comments",tags:["#2027goals","#homebuying","#arizonarealestate","#flagstaffaz"],l:"none",why:"Engagement post. If replies turn to loans, move to a private conversation."});
+
+/* ================= INSTAGRAM · Mon tip, Wed personal, Fri area or review ================= */
+add("ig","2027-01-04",{kind:"Tip carousel",t:"Tip: the January home plan",q:"How do I prepare to buy a house this year?",h:"You don't need to be ready to buy. You need to be ready to start.",
+c:["Most people think house hunting starts with houses. It starts with four quiet weeks of getting your ducks in a row. 🦆","Week 1: Write down why you're moving\nWeek 2: Track what you really spend\nWeek 3: Drive your two favorite areas\nWeek 4: Choose who's on your team","That's January. No open houses. No pressure. Just clarity.","💬 Comment PLAN and I'll send you the one-page version.","🔖 Save this and check off one a week."],
+slides:["YOUR JANUARY HOME PLAN. Four weeks. One step each.","WEEK 1: Write down why you're moving.","WEEK 2: Track what you really spend.","WEEK 3: Drive your two favorite areas on a weekday.","WEEK 4: Choose your agent and lender.","Comment PLAN for the one-pager. Michael Vallee | Real Broker, LLC"],
+v:"Real photo background on every slide (Flagstaff street, notebook, winter road, front door) with a dark overlay behind the text.",kw:"PLAN",tags:["#HomeBuyingTips","#FirstTimeHomeBuyer","#FlagstaffRealEstate","#ArizonaHomes","#2027Goals"],l:"rec",why:"Mentions choosing a lender. A quick ORM look is recommended. Viewers can use any lender."});
+add("ig","2027-01-06",{kind:"Personal",t:"Personal: six months in an RV, then an A-frame",q:"Who is Michael, and why Northern Arizona?",h:"We lived in an RV for six months. Then we bought an A-frame in the pines.",
+c:["People ask how we ended up in Northern Arizona. The honest answer: we went looking for it.","After six months on the road, my wife and I knew what we wanted. Trees. Quiet. A place that felt like ours.","[Michael: add one real moment from the trip or the day you found the house]","I think about that whenever I help someone move. You're not really shopping for square footage. You're looking for the feeling of being home.","Where's the place that made you think, 'I could live here'? Tell me below. 👇"],
+v:"Real photo of the A-frame, the RV trip, or both as a two-photo carousel.",cta:"Where's the place that made you think, 'I could live here'?",tags:["#AFrame","#MundsPark","#NorthernArizona","#CabinLife","#RVLife"],l:"none",why:"Personal story. Michael fills in the bracketed line and confirms the details. No house number in the photo."});
+add("ig","2027-01-08",{kind:"Area",t:"Area: Munds Park in winter",q:"What is Munds Park like in the winter?",h:"20 minutes from Flagstaff. A world away from the noise.",
+c:["This is Munds Park in January. 🌲❄️","What I love: the quiet after a snowfall, smoke coming from the chimneys, and stars you can actually see.","What to plan for: snow, heating, and a drive into town for the big grocery run.","I live here, so I'm biased. But I'll always give you both sides.","💬 Comment PARK and I'll send you what's for sale here right now.","📩 Know someone who keeps talking about a cabin? Send them this."],
+v:"Carousel of 4 to 6 of Michael's own winter photos around Munds Park. No people's homes with visible numbers.",kw:"PARK",tags:["#MundsPark","#FlagstaffAZ","#CabinLife","#NorthernArizona","#ArizonaLiving"],l:"rec",why:"Fair Housing: scenery, features and distance only. Include the broker name."});
+add("ig","2027-01-11",{kind:"Tip carousel",t:"Tip: homes other buyers scroll past",q:"How do I find a good deal on a house?",h:"The best house for you might be the one everyone else skipped.",
+c:["Everyone's refreshing the same feed. Try looking where they aren't. 👀","1️⃣ Price reductions. Ask what changed.\n2️⃣ New builds with concessions. Ask for the conditions in writing.\n3️⃣ Homes with bad photos. Someone's loss could be your gain.\n4️⃣ Homes that were pending and came back.\n5️⃣ Homes with a second unit.","None of these is automatically a deal. They're simply worth a second look.","💬 Comment DEAL and I'll send you the lists I keep updated.","🔖 Save this for tonight's scrolling session."],
+slides:["5 HOMES OTHER BUYERS SCROLL PAST","1. The price reduction. Ask what changed.","2. The new build with concessions. Get the conditions in writing.","3. The one with terrible photos. Go see it anyway.","4. The one that came back on the market. Ask why.","5. The one with a second unit. Ask if it was permitted.","Comment DEAL for my lists. Michael Vallee | Real Broker, LLC"],
+v:"A real home photo behind each slide with a dark overlay. Use no identifiable listings.",kw:"DEAL",tags:["#HouseHunting","#HomeBuyingTips","#ArizonaRealEstate","#PriceReduced","#NewConstruction"],l:"rec",why:"Never call a home a guaranteed deal. Include the broker name."});
+add("ig","2027-01-13",{kind:"Personal",t:"Personal: what 50+ houses taught me",q:"Has my agent bought homes himself?",h:"I've bought more than 50 houses. The first thing I look at isn't the kitchen.",
+c:["It's the stuff nobody photographs. The crawl space. The electrical panel. The water heater with the date on it.","I'm always fixing something, so I've learned what's a Saturday and what's a disaster.","[Michael: add one house that taught you something, in two or three sentences]","It's the best education I ever got, and I didn't always enjoy it. 😅","When we walk a house together, you get all of that for free.","What's the first thing you look at in a house? I'm curious. 👇"],
+v:"Real photo of Michael mid-project. Tools, dust, an unfinished wall. The less polished, the better.",cta:"What's the first thing you look at in a house?",tags:["#RealEstateInvestor","#HomeRenovation","#FixerUpper","#ArizonaRealEstate","#RealtorLife"],l:"none",why:"Personal story. Michael fills in the bracketed line with something true. Michael isn't a home inspector, so don't imply it."});
+add("ig","2027-01-15",{kind:"Review",t:"Review: a client in their own words",q:"What is it like to work with Michael?",h:"\"[Paste the best short line from a real Google review]\"",
+c:["[Client first name] was [buying a first home / selling / relocating] and had a real worry: [the worry, in their words].","Here's what they wrote afterward:","\"[Paste the full Google review, word for word]\"","Thank you for trusting me with it, [first name]. 🙏","If you've got a question you feel silly asking, ask me. I promise it's not silly.","📅 Free 15-minute call: https://booktimenow.com (tap the link in my bio)"],
+v:"Client's photo with written permission, or a photo of the area with the quote on top. Five-star graphic only if the review is five stars.",cta:"Free 15-minute call",tags:["#ClientReview","#FlagstaffRealtor","#ArizonaRealEstate","#HomeBuying","#MundsPark"],l:"rec",why:"Use a real review only, word for word, with the client's permission. If it mentions the loan, ORM approval is required."});
+add("ig","2027-01-18",{kind:"Tip carousel",t:"Tip: fix it or skip it before you sell",q:"What should I fix before selling my house?",h:"Selling this year? Don't fix everything. Fix the right things.",
+c:["It's easy to spend money in the wrong place before a sale. Here's a quick guide. 🛠️","✅ FIX: dripping faucets, sticky doors, burned-out bulbs, scuffed paint, anything that smells","⏭️ SKIP (usually): full kitchen remodels, bold new tile, anything you're doing just because you're nervous","🤔 ASK FIRST: roof, furnace, windows, flooring","Buyers notice care. A clean, cared-for home tells them the rest was looked after too.","💬 Comment PREP and I'll send you the full list.","📩 Send this to someone who's thinking about spring."],
+slides:["SELLING THIS YEAR? FIX IT OR SKIP IT","FIX: drips, sticky doors, dead bulbs, scuffed paint.","FIX: smells. You've stopped noticing. Ask a friend.","SKIP (usually): the full kitchen remodel.","ASK FIRST: roof, furnace, windows, flooring.","BEST VALUE: a deep clean and clear counters.","Comment PREP for the full list. Michael Vallee | Real Broker, LLC"],
+v:"Real home interiors behind each slide. A blue FIX tag and an orange SKIP tag.",kw:"PREP",tags:["#HomeSellingTips","#SellYourHome","#HomeStaging","#FlagstaffRealEstate","#ArizonaHomes"],l:"rec",why:"Results vary. Keep 'usually'. Include the broker name."});
+add("ig","2027-01-20",{kind:"Personal",t:"Personal: why I do this",q:"Why did Michael choose this work?",h:"\"Purpose is found in the pursuit.\"",
+c:["I say that a lot. Here's what it means to me.","Helping other people create freedom and wealth gives me purpose. And chasing that goal makes me a better man.","Some days that's a closing. Some days it's telling someone, 'Not this house. Not yet.'","About 12 years ago my family packed up in Washington State and started over in Arizona. I know what it feels like to bet on a new place and hope you're right.","So if you're in the middle of your own pursuit this year, keep going.","What are you chasing in 2027? I'd love to cheer you on. 👇"],
+v:"Real portrait of Michael outdoors in natural light. Put the quote on the image in a quiet corner.",cta:"What are you chasing in 2027?",tags:["#MyWhy","#Purpose","#NorthernArizona","#RealtorLife","#2027Goals"],l:"none",why:"Personal values in Michael's own words. No earnings or results claims."});
+add("ig","2027-01-22",{kind:"Area",t:"Area: a winter Saturday in Flagstaff",q:"What is there to do in Flagstaff in winter?",h:"A perfect winter Saturday in Flagstaff, in 5 stops.",
+c:["If you're thinking about living here, don't just tour houses. Spend a Saturday. ❄️","☕ Coffee downtown\n🥾 A snowy walk in the pines\n🍲 Something hot for lunch\n🏔️ A look at the Peaks before sunset\n✨ Stars after dark. Flagstaff takes its night sky seriously.","Pay attention to how the day feels. Parking. The cold. The trains. The people-watching.","That tells you more than any listing can.","📍 Locals, what's your stop number six? 👇"],
+v:"Five real photos, one per stop. Tag local businesses only if Michael really goes there.",cta:"Locals, what's your stop number six?",tags:["#FlagstaffAZ","#VisitFlagstaff","#MovingToArizona","#NorthernArizona","#WinterInArizona"],l:"rec",why:"Fair Housing: activities and places only. No paid tags without disclosure."});
+add("ig","2027-01-25",{kind:"Tip carousel",t:"Tip: 6 checks before you buy a short-term rental",q:"What should I check before buying an Airbnb?",h:"Before you pick the furniture, check these 6 things.",
+c:["The fun part is choosing the furniture. The important part comes first. 🗝️","1️⃣ City or county rules for that exact address\n2️⃣ License, permit and tax registration\n3️⃣ HOA and deed restrictions\n4️⃣ Insurance that covers short stays\n5️⃣ Who cleans it on a snowy Sunday\n6️⃣ Whether you'd still be okay with a slow season","If one of these is a no, you just saved yourself a very expensive lesson.","Rental income is never guaranteed. Plan for the quiet months.","💬 Comment STR for the full checklist from the guy who wrote the book."],
+slides:["BUYING A SHORT-TERM RENTAL? 6 CHECKS FIRST","1. City or county rules for that exact address","2. License, permit and tax registration","3. HOA and deed restrictions","4. Insurance that covers short stays","5. Who cleans it on a snowy Sunday?","6. Could you handle a slow season?","Comment STR for the checklist. Rental income is not guaranteed. Michael Vallee | Real Broker, LLC"],
+v:"Real cabin photos behind each slide: exterior at dusk, wood stove, deck, keypad lock.",kw:"STR",tags:["#ShortTermRental","#AirbnbHost","#FlagstaffRealEstate","#RealEstateInvesting","#CabinLife"],l:"rec",why:"No income or occupancy figures. Recheck local rules the week this posts."});
+add("ig","2027-01-27",{kind:"Personal",t:"Personal: writing the book",q:"What experience does Michael have with rentals?",h:"I wrote a book on short-term rentals so you could skip my mistakes.",
+c:["It's called How to Be a Short-Term Rental Tycoon. The title sounds confident. The learning wasn't. 😅","[Michael: add one real mistake or surprise from hosting, in two or three sentences]","What I know now: the guests remember the clean sheets and the clear directions. They rarely mention the fancy coffee maker.","If you've ever thought about owning one, start by staying in a few. Notice what bugs you. That's your business plan.","Have you ever stayed somewhere so good you wanted to buy it? Where was it? 👇"],
+v:"Real photo of Michael with the book, ideally at a cabin table with coffee.",cta:"Have you stayed somewhere so good you wanted to buy it?",tags:["#ShortTermRental","#AirbnbHost","#AuthorLife","#RealEstateInvesting","#CabinLife"],l:"rec",why:"Personal story. Michael fills in the bracketed line. No earnings claims."});
+add("ig","2027-01-29",{kind:"Review",t:"Review: a second client story",q:"Can I trust this agent?",h:"\"[Paste the best short line from a different real Google review]\"",
+c:["Ending January with a thank-you.","[Client first name] came to me with [their situation in one sentence].","In their words:","\"[Paste the full Google review, word for word]\"","The part I'm proudest of: [one thing you did that they valued].","If 2027 is your year to buy, sell or invest, I'd be glad to help you make a plan.","📅 Free 15-minute call: https://booktimenow.com (tap the link in my bio)"],
+v:"Client photo with written permission, or a real photo of the home's area. Pick a different kind of client from January 15.",cta:"Free 15-minute call",tags:["#ClientReview","#ArizonaRealEstate","#FlagstaffRealtor","#HomeSellingTips","#HomeBuying"],l:"rec",why:"Real review only, word for word, with permission. If it mentions the loan, ORM approval is required."});
+
+/* ================= LINKEDIN · Tue, Thu ================= */
+add("li","2027-01-05",{t:"My year of consistency",q:"How do you stay consistent with content?",h:"I'm calling 2027 my year of consistency.",
+c:["Not my year of going viral.","Consistency.","21 posts a week, across 7 channels, for 52 weeks.","That sounds like a lot. It would be, if I were doing it by hand.","So I built a system first.","AI helps with the first drafts.","A video tool turns scripts into clips.","My VA runs the calendar, and we both look at one simple dashboard. Red means to do. Yellow means there's a question. Green means it's live.","The dashboard is the part that changed things for me.","I used to ask, 'Did we post?' Now I can see it.","Here's what I'd tell anyone starting this month: decide what 'done' looks like for one week, then make it impossible to hide from.","What's the one thing you want to be consistent at this year?"],
+v:"Screenshot of the dashboard with real progress showing. Crop out client or lead information.",cta:"What's one thing you want to be consistent at this year?",tags:["#Consistency","#ContentStrategy","#Automation"],l:"none",why:"Business content. No mortgage claims."});
+add("li","2027-01-07",{t:"10 years of LinkedIn messages",q:"How do I start a conversation on LinkedIn without being salesy?",h:"I've spent about 10 years starting conversations on LinkedIn.",
+c:["The messages that worked best had one thing in common.","They didn't ask for anything.","Not a call. Not 'just 15 minutes.' Not 'who handles this at your company?'","They noticed something real about the person, and asked a question the person would enjoy answering.","Then we'd talk.","Sometimes it turned into business. Often it turned into a referral, or a friend.","Automation can help you find people and remember to follow up.","It can't be curious for you.","If your outreach feels heavy, try this for one week: send five messages with no pitch and no link.","Just curiosity.","Then tell me what happened. What's the best cold message you've ever received?"],
+v:"Text-only post, or a simple photo of Michael at his desk.",cta:"What's the best cold message you've ever received?",tags:["#SocialSelling","#LinkedInTips","#B2BSales"],l:"none",why:"Business content. No results promised."});
+add("li","2027-01-12",{t:"The deal that taught me to learn the loan side",q:"Why would an agent get a mortgage license?",h:"Real estate agents: have you ever watched a good deal wobble at the finish line?",
+c:["Right house. Right buyer. Accepted offer.","Then someone says, 'There's a problem with the loan.'","And you find out you're a passenger.","That feeling is a big part of why I got my mortgage license.","I wanted to understand the whole transaction, so my clients would get fewer surprises.","It wasn't quick. There's coursework, a national exam, and rules you follow every day.","It also changed how I talk with buyers, because I can finally explain what's happening and why.","It isn't the right move for every agent. For some of us, it answers a question we've had for years.","If you've been curious, I'm happy to tell you what I'd do differently.","Send me a message with the word CURIOUS and ask me anything."],
+v:"Photo of Michael at a closing table or his desk. No documents readable.",cta:"Message CURIOUS",tags:["#RealEstateAgents","#LoanOfficer","#MortgageIndustry"],l:"req",why:"Recruiting and licensing content. ORM approval before posting. No pay, earnings or program claims."});
+add("li","2027-01-14",{t:"What to hand off first",q:"What should I delegate to a virtual assistant?",h:"The first thing I'd hand to a virtual assistant isn't the thing you hate most.",
+c:["It's the thing you repeat most.","Posting. Scheduling. Formatting. Updating the CRM.","If you do it every week in roughly the same way, it can be written down. If it can be written down, someone else can do it.","Here's a handoff that works.","Record yourself doing it once.","Turn the recording into a checklist.","Let them do it while you watch.","Then let them improve it.","That last step matters most. A good VA will fix steps you didn't know were broken.","Delegating isn't getting rid of work. It's giving someone room to be great at it.","What's one task you repeat every week that you could record today?"],
+v:"Photo from a video call, with DJ's okay, or a photo of a handwritten checklist.",cta:"What task could you record today?",tags:["#Delegation","#VirtualAssistant","#SmallBusiness"],l:"none",why:"Business content. Get DJ's okay before naming or showing him."});
+add("li","2027-01-19",{t:"A question to ask before taking a listing",q:"How do I build trust with a home seller?",h:"\"What would make you regret selling this house?\"",
+c:["It's a question worth asking any homeowner before you talk about price.","It usually gets quiet for a second.","Then you hear the real story.","The height marks on the door frame. The worry about where they'll go. The neighbor who promised to buy it someday.","A price is a number. Selling is a decision, and people make it with their whole life in the room.","Skip that part and you can still write a good listing.","But you might be helping them do the wrong thing.","This works in any business. Before you talk about your solution, find out what your client is afraid of losing.","What question do you ask that changes the conversation?"],
+v:"Real photo of a front porch or a door frame with height marks, with the owner's permission.",cta:"What question do you ask that changes the conversation?",tags:["#RealEstate","#ClientExperience","#Sales"],l:"none",why:"General advice. No client details."});
+add("li","2027-01-21",{t:"Myths about the mortgage license",q:"Is it hard to get a mortgage license?",h:"3 things agents tell me about getting a mortgage license, and what I tell them.",
+c:["\"I'm not a math person.\"","You don't need to be. You need to be careful, and willing to ask questions.","\"I'd have to quit real estate.\"","Not in many cases. But rules vary by state and by company, so talk to your broker before you do anything.","\"I'll do it when things slow down.\"","I've been in this since 2014. I'm still waiting for things to slow down.","Here's the honest part. It's a real license with real responsibilities. There's required education, a national exam, background checks and yearly renewal.","If that sounds like a burden, trust that feeling.","If it sounds like a challenge, trust that one too.","Which one is it for you? I read every comment."],
+v:"Text-only post, or a photo of a study desk.",cta:"Burden or challenge?",tags:["#RealEstateAgents","#MortgageLicense","#CareerGrowth"],l:"req",why:"Licensing content. ORM approval before posting. No pay, earnings or timeline promises."});
+add("li","2027-01-26",{t:"Ask AI about your own business",q:"How do people find businesses through AI?",h:"Last week's homework: ask an AI tool to recommend someone who does what you do, in your town.",
+c:["Did your name come up?","If not, don't panic. Look at what did.","You'll usually find businesses that are easy to understand. Same name everywhere. One clear specialty. Real answers to real questions.","That's good news, because you can fix all of it.","Start here.","Make your name, phone number and location match on every profile.","Write down the 10 questions customers ask you most.","Answer each one on your own website, with the answer in the first two sentences.","Say what you're known for. For me it's short-term rentals in Northern Arizona.","Nobody can promise you a spot in those results. Being clear still helps every human who finds you.","Try it today. What did it say about you?"],
+v:"Simple photo of a laptop with a blank search box. Don't show other businesses' names.",cta:"What did AI say about you?",tags:["#AI","#LocalBusiness","#Marketing"],l:"none",why:"Business content. No guarantee of placement."});
+add("li","2027-01-28",{t:"Four weeks in: what the numbers say",q:"Does consistent posting actually work?",h:"Four weeks into my year of consistency. Here's the honest scoreboard.",
+c:["Planned: 84 posts.","Live: [number from the dashboard].","Best channel: [channel and its hit rate].","Weakest channel: [channel and its hit rate].","The post I expected to do well: [topic]. It didn't.","The one that surprised me: [topic].","What I'm changing in February: [one specific change].","Here's what I've learned so far. Consistency isn't about never missing. It's about noticing quickly when you do.","[If you missed any: On the days we missed, we could see it by the next morning.]","That's the whole advantage of keeping score.","How's your January goal holding up? Honest answers only."],
+v:"Screenshot of the hit-rate chart from this dashboard.",cta:"How's your January goal holding up?",tags:["#Consistency","#BuildInPublic","#ContentStrategy"],l:"none",why:"Fill every bracket with real numbers on the morning it posts. Don't estimate."});
+
+/* ================= THREADS · Mon, Wed, Fri ================= */
+const T=(d,t,q,c,v,l,why)=>add("th",d,{t,q,c:[c],v,l,why});
+T("2027-01-04","The one-page start","How do I start house hunting?","Hot take: the worst way to start house hunting is by looking at houses.\n\nStart with one page. Why you're moving, what feels comfortable each month, and two areas you'd really live in.\n\nWhat would be the first line on yours?","Text only.","rec","Budget language only, no loan figures.");
+T("2027-01-06","Winter showings tell the truth","Is winter a good time to tour homes?","A house in July is on its best behavior.\n\nA house in January tells you the truth. Cold bedrooms. Steep driveways. Ice on the roof.\n\nIf you love it in the snow, you'll love it.\n\nWhat's something you only learned about your house in winter?","Text, or one photo of a snowy roofline.","none","General tip.");
+T("2027-01-08","Pines or downtown","Flagstaff or Munds Park?","Would you rather:\n\nA) Walk to dinner in downtown Flagstaff\nB) Hear nothing but wind in the pines in Munds Park\n\nThey're about 20 minutes apart and it feels like two different lives.\n\nI picked B. No regrets, except when I forget milk.","Text, or a two-photo post.","rec","Fair Housing: places only.");
+T("2027-01-11","The question buyers don't ask","What is an assumable loan?","A question most buyers never ask: \"Is the seller's loan assumable?\"\n\nSome FHA, VA and USDA loans can be taken over by a qualified buyer, with the servicer's approval. You'd still have to cover the gap between the price and the balance.\n\nNot for everyone. Worth asking.\n\nHad you heard of this?","Text only.","req","Loan content. ORM approval before posting. No figures. The disclosure goes in a reply to your own post.");
+T("2027-01-13","The model home lie","Are model home features included?","Model homes are the dating profile of real estate.\n\nEverything you're looking at is real. It's also the best lighting, the good angles, and about nine upgrades.\n\nAsk for the included features sheet.\n\nWhat's the fanciest upgrade you've seen in one?","Text only.","none","Humor. Don't name a builder.");
+T("2027-01-15","What changed?","Why did the price drop?","Best two-word question in real estate: \"What changed?\"\n\nAsk it when a price drops. Ask it when a house comes back on the market. Ask it when a seller suddenly wants to close fast.\n\nThen be quiet and let them talk.\n\nWhat's your favorite question to ask?","Text only.","none","General tip.");
+T("2027-01-18","Everyone's waiting for spring","Should I sell in spring?","\"We'll list in spring\" is what every homeowner on your street is saying right now.\n\nWhich means spring gets crowded.\n\nNot telling you to rush. If the house needs work, use the winter. If it's ready, at least run the numbers.\n\nTeam list now or team wait?","Text only.","rec","Keep it hedged. No statistics.");
+T("2027-01-20","The estimate","How accurate is my online home value?","Your online home estimate has never:\n\nSeen your kitchen\nSmelled your basement\nMet your neighbor's rooster\n\nIt's a ballpark. Treat it like one.\n\nHow far off do you think yours is?","Text only.","none","Humor. Don't name a website.");
+T("2027-01-22","The Saturday list","What home maintenance matters most in winter?","If you do one thing for your house this weekend, find the main water shutoff and make sure it turns.\n\nThat's it. That's the post.\n\nTen minutes now, or a very loud 2 AM later.\n\nDo you know where yours is? Be honest.","Text, or a photo of the valve.","none","Homeowner tip.");
+T("2027-01-25","Address first","Can I Airbnb this house?","Order for buying a short-term rental:\n\n1. Address\n2. Rules\n3. Numbers\n4. Furniture\n\nOrder most people use:\n\n1. Furniture\n\nI wrote a book on this and I still have to remind myself. What would you name your cabin?","Text, or a cabin photo.","none","Humor. No income claims.");
+T("2027-01-27","The casita dream","What would you do with a casita?","You get a free casita in the backyard. What is it?\n\nA) Guest suite\nB) Office with a door that closes\nC) Rental, if the rules allow\nD) Where I go when it's loud inside\n\n(Just make sure it was permitted. I'm fun at parties.)","Text, or a guest house photo.","none","Engagement post. Keep 'if the rules allow'.");
+T("2027-01-29","January check-in","How did your January go?","January check-in.\n\nWhat's one thing you said you'd do this year that you've actually started?\n\nMine: showing up every weekday, even when the post isn't perfect.\n\nPurpose is found in the pursuit. Tell me yours and I'll cheer for it.","Text only.","none","Personal. Confirm it's true before posting.");
+</script>
+
+<!-- ================= PLANNER APP ================= -->
+<script>
+(function(){
+"use strict";
+/* ---------- setup ---------- */
+const LS_KEY="mv-planner-2027-01",LS_RESET=LS_KEY+"-reset";
+const D={
+ mortgage:"Michael Vallee, Loan Officer | NMLS #2665457 | One Real Mortgage Corp. | NMLS #198414 | Equal Housing Opportunity. Terms, availability and eligibility vary by borrower and loan program.",
+ realEstate:"Michael Vallee | Real Broker, LLC | AZ License SA662806000 | Equal Housing Opportunity.",
+ rental:"Rental income is not guaranteed. Check city, county and HOA rules, permits and taxes before buying.",
+ tax:"Educational only. Not tax, legal or financial advice. Talk with a CPA or attorney about your situation."};
+const DAYS=["Mon","Tue","Wed","Thu","Fri"],MWF=[0,2,4],TT=[1,3];
+const CH=[
+ {k:"gbp",n:"Google",f:"Google Business Profile",d:MWF,r:MWF,time:"9:00 AM",how:"Instinct writes the update, plus a 30-second HeyGen script",
+  goal:"Show up when someone nearby searches, and send them to a page on ValleeRealty.com.",
+  rules:["Every post links to a different page on the site, so the month covers what Michael offers","No hashtags and no phone number in the text. Google can reject posts that include one","Videos on Google run up to 30 seconds, so these scripts are short"],
+  steps:p=>["Generate the video in HeyGen from the script below, word for word. Keep it under 30 seconds.","Get the photo: "+p.v+" Export at 1200×900 as a PNG.","Open the Google Business Profile and choose Add update. Paste the post text and add the photo or video.","Set the button to Learn more and paste the page link. Test the link before you post.","Copy the live link into this card and mark it Live."]},
+ {k:"ytc",n:"YouTube B2C",f:"YouTube B2C (buyers, sellers, investors)",d:MWF,r:MWF,time:"4:00 PM",how:"Instinct script, HeyGen video, CapCut edit",
+  goal:"Answer the questions people type into search, so each video keeps working for months.",
+  rules:["Vertical 9:16, under 3 minutes, so YouTube treats it as a Short","The title is the search phrase. Leave it as written","Post to the consumer playlist, never the agent one"],
+  steps:p=>["Generate the video in HeyGen from the script below, word for word. Listen for names like Coconino and Munds Park.","Edit in CapCut. On-screen hook for the first 2 seconds: \""+p.os+"\". Keep graphics off his face, captions in the lower band, and a clear gap between the two.","Visuals: "+p.v,"Upload to YouTube, paste the title and description, and add it to the consumer (B2C) playlist.","Answer Yes to altered or synthetic content, because this is an AI avatar.","Set the related video to: "+p.next+". If it isn't live yet, come back and add it.","Pin a comment with the booking link, then copy the live link into this card and mark it Live."]},
+ {k:"ytb",n:"YouTube B2B",f:"YouTube B2B (real estate agents)",d:TT,r:[],time:"12:00 PM",how:"HeyGen video, CapCut edit",
+  goal:"Help other agents, so the right ones ask about working with Michael.",
+  rules:["Talk to agents, never to buyers. Keep it in the agent playlist","License topics need ORM approval, with no pay or program details","Titles start with Agents so consumers know to skip it"],
+  steps:p=>["Generate the video in HeyGen from the script below, word for word.","Edit in CapCut. On-screen hook for the first 2 seconds: \""+p.os+"\". Keep graphics off his face and captions in the lower band.","Visuals: "+p.v,"Upload to YouTube, paste the title and description, and add it to the agent (B2B) playlist.","Answer Yes to altered or synthetic content, because this is an AI avatar.","Set the related video to: "+p.next+". If it isn't live yet, come back and add it.","Copy the live link into this card and mark it Live."]},
+ {k:"tt",n:"TikTok",f:"TikTok",d:[0,1,2,3,4],r:MWF,time:"7:00 PM",how:"HeyGen video, CapCut edit. Instinct script Mon, Wed and Fri",
+  goal:"Reach people who've never heard of Michael. One idea per video, one per weekday.",
+  rules:["30 to 45 seconds, with a change on screen every 2 to 3 seconds","Real phone footage beats the avatar here. Use it whenever Michael has time","Set up the comment reply in GoHighLevel before a keyword post goes live"],
+  steps:p=>["Best version: Michael films it himself on his phone. Backup: HeyGen from the script below, word for word.","Edit in CapCut. On-screen hook in the first second: \""+p.os+"\". Keep graphics off his face, captions in the lower band, a clear gap between the two, and add sound effects.","Visuals: "+p.v,"If it's a green-screen overlay, use no green in the graphics. Use blue instead.","Upload to TikTok, paste the caption, and turn on the AI-generated label if the avatar is used."].concat(p.kw?["Set the automatic reply for "+p.kw+" using the DM text below, then test it from another account."]:[],["Reply to every comment in the first hour. Copy the live link into this card and mark it Live."])},
+ {k:"ig",n:"Instagram",f:"Instagram",d:MWF,r:[],time:"11:30 AM",sub:{0:"Tip",2:"Personal",4:"Area or review"},how:"Monday tip, Wednesday personal, Friday area or review",
+  goal:"Let people get to know Michael before they need him.",
+  rules:["Monday teaches, Wednesday is personal, Friday shows an area or a client review","Real photos only. No plain color backgrounds and no illustrated scenes","Anything in [brackets] has to be filled in with something true before it goes out"],
+  steps:p=>["Visual: "+p.v+(p.slides?" Build "+p.slides.length+" slides at 1080×1350 and export as PNG.":" Export at 1080×1350 as a PNG."),/\[/.test(p.h+p.c.join(""))?"Fill in every [bracket] with Michael before anything is designed.":"Read the caption once out loud. If it doesn't sound like Michael, fix it.","Paste the caption. Tag the location on area posts."].concat(p.kw?["Set the automatic reply for "+p.kw+" using the DM text below, then test it."]:[],["Share it to Stories the same day, and cross-post to Facebook.","Copy the live link into this card and mark it Live."])},
+ {k:"li",n:"LinkedIn",f:"LinkedIn",d:TT,r:[],time:"8:00 AM",how:"Instinct",
+  goal:"Start conversations with agents and business owners.",
+  rules:["One sentence, then a blank line. The Copy button keeps the spacing when you paste","No links in the post. Put any link in the first comment","Spend 10 minutes replying to other people before and after posting"],
+  steps:p=>["Visual: "+p.v,/\[/.test(p.h+p.c.join(""))?"Fill in every [bracket] with real numbers from this dashboard.":"Read it once out loud. If it doesn't sound like Michael, fix it.","Use the Copy button so the blank lines survive the paste, then post from Michael's profile.","Reply to every comment the same day, and log anyone interested as a lead.","Copy the live link into this card and mark it Live."]},
+ {k:"th",n:"Threads",f:"Threads",d:MWF,r:MWF,time:"12:30 PM",how:"Instinct script",
+  goal:"Talk with people. Short, curious and a little funny.",
+  rules:["500 characters at most. Every post here fits","End with a question, then answer the replies","It should read like a text message, not an ad"],
+  steps:p=>["Format: "+p.v,"Paste the post as written."].concat(p.l==="req"?["Right after posting, reply to your own post with the disclosure below."]:[],["Reply to people for 10 minutes after it's up.","Copy the live link into this card and mark it Live."])}];
+const chOf=k=>CH.find(c=>c.k===k);
+const KW={
+ PLAN:"Here's the one-page plan 📝\n\n1. Why am I moving?\n2. What feels comfortable each month?\n3. Which two areas would I really live in?\n4. Three must-haves, and three things I can live without\n5. Who's on my team?\n\nWant to fill it out together? Free 15-minute call: https://booktimenow.com",
+ SNOW:"Here's the winter tour checklist ❄️\n\n1. Ice along the roof edge\n2. Stains on ceilings or near windows\n3. Driveway slope and shade\n4. Even heat in every room\n5. Who plows the road\n6. Last winter's heating bills\n\nThis weekend's open houses: https://valleerealty.com/open-house-weekend",
+ PARK:"Here's what's for sale in Munds Park right now 🌲\nhttps://valleerealty.com/munds-park-AZ\n\nAre you thinking full-time or a getaway? I live here, so ask me anything.",
+ ASSUME:"Questions to ask about an assumable loan 🔑\n\n1. What type of loan is it?\n2. Has the servicer confirmed it can be assumed?\n3. How much is left on it, and what's the gap?\n4. How long is approval taking?\n5. If it's a VA loan, what happens to the seller's entitlement?\n\nHomes that may qualify: https://valleerealty.com/assumable-mortgage-homes\n\n"+D.mortgage+" You may use any lender you choose.",
+ DEAL:"Here are the lists I keep updated 👇\n\nHomes offering concessions: https://valleerealty.com/homes-offering-concessions\nNew builds offering concessions: https://valleerealty.com/new-construction-offering-concessions\nPrice reductions: https://valleerealty.com/price-reduced-listings\n\nWhich area are you looking in?",
+ SELLER:"Seller financing: what to ask first 🏦\n\n1. Is there already a loan on the property?\n2. Who prepares the paperwork? (Use a real estate attorney)\n3. Has a title search been done?\n4. Is there a date when the full balance is due?\n5. What happens if a payment is missed?\n\nHomes offering it: https://valleerealty.com/assumable-mortgage-homes-copy\n\n"+D.mortgage,
+ VALUE:"Here's the free home value estimate 🏠\nhttps://valleerealty.com/evaluation\n\nIt's a ballpark, not an appraisal. Send me your improvements and I'll put together a comparison with homes that actually sold nearby.",
+ PREP:"Fix it or skip it 🛠️\n\nFIX: drips, sticky doors, dead bulbs, scuffed paint, smells\nSKIP (usually): full kitchen remodel, bold tile\nASK FIRST: roof, furnace, windows, flooring\nBEST VALUE: deep clean and clear counters\n\nWhen are you thinking of selling?",
+ STR:"The short-term rental checklist 🗝️\n\n1. City or county rules for that exact address\n2. License, permit and tax registration\n3. HOA and deed restrictions\n4. Insurance that covers short stays\n5. Cleaning and snow plan\n6. Could you handle a slow season?\n\nRentals for sale: https://valleerealty.com/short-term-rentals-for-sale\n\n"+D.rental,
+ CASITA:"5 questions before you buy a home with a casita 🏡\n\n1. Was it permitted?\n2. What can it be used for?\n3. Can it be rented short term?\n4. How are the meters and septic set up?\n5. What does the HOA say?\n\nHomes with a second unit: https://valleerealty.com/adu-properties",
+ NUMBERS:"The one-page rental worksheet 🧮\n\nRent today (from the lease): ____\nTaxes + insurance: ____\nUtilities + snow removal: ____\nRepairs + management: ____\nNext big repair and its age: ____\nOne empty month: ____\n\nMulti-family for sale: https://valleerealty.com/multi-family-properties-for-sale\n\n"+D.rental,
+ TAX:"Here's the free Real Estate Tax Strategy Playbook 🗂️\n[Paste the Playbook link]\n\n"+D.tax,
+ FOLLOW:"The 5-touch follow-up 📲\n\n1. \"Thanks for reaching out! Is this for you, or an investment?\"\n2. \"Saw this and thought of what you said about ___.\"\n3. A 20-second video with their first name\n4. \"Quick update: ___ just changed.\"\n5. \"Seems like the timing isn't right, so I'll stop here unless you'd like me to keep an eye out.\"\n\nAlways honor opt-outs."};
+const CONNECT="👇 LET'S CONNECT\nMichael Vallee | Arizona Realtor | Loan Officer\nAbout me: https://1rmortgage.com/about-me\nInstagram: https://www.instagram.com/valleerealty/\nFacebook: https://www.facebook.com/michael.vallee\nLinkedIn: https://www.linkedin.com/in/michaelvallee/\nSubscribe: https://www.youtube.com/@michaelvallee6072";
+
+/* ---------- posts ---------- */
+const POSTS=PLAN.map(p=>Object.assign({id:"d"+p.date.slice(5).replace("-","")+"_"+p.ch,tags:[]},p));
+const byId={};POSTS.forEach(p=>byId[p.id]=p);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const addD=(s,n)=>{const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const fmt=(s,o)=>new Date(s+"T12:00:00Z").toLocaleDateString("en-US",Object.assign({timeZone:"UTC"},o));
+const az=()=>{const p={};for(const x of new Intl.DateTimeFormat("en-US",{timeZone:"America/Phoenix",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()))p[x.type]=x.value;return p.year+"-"+p.month+"-"+p.day};
+const WEEKS=["2027-01-04","2027-01-11","2027-01-18","2027-01-25"],THEMES=["Start the year ready","Find what others miss","Sell smart, protect the home","Make a property pay its way"];
+const dow=d=>(new Date(d+"T12:00:00Z").getUTCDay()+6)%7,wk=p=>addD(p.date,-dow(p.date));
+const PER=CH.reduce((a,c)=>a+c.d.length,0),TOTAL=POSTS.length;
+const at=(w,k,i)=>byId["d"+addD(w,i).slice(5).replace("-","")+"_"+k];
+const monday=s=>addD(s,-dow(s)),clamp=s=>s<WEEKS[0]?WEEKS[0]:s>WEEKS[3]?WEEKS[3]:s;
+let today=az(),view=clamp(monday(today)),tab="gbp";
+const F={q:"",week:"all",status:"all"};
+const open=new Set();
+
+/* Manila is 15 hours ahead of Arizona all year */
+function manila(t){const m=t.match(/(\d+):(\d+) (AM|PM)/);let h=(+m[1]%12)+(m[3]==="PM"?12:0)+15;const next=h>=24;h%=24;return (h%12||12)+":"+m[2]+" "+(h<12?"AM":"PM")+(next?" next day":"")}
+
+/* ---------- state ---------- */
+const blank=()=>({s:"todo",q:"",made:false,appr:false,sched:false,apprBy:"",apprOn:"",notes:"",links:[],leads:[],updatedAt:0});
+const arr=v=>Array.isArray(v)?v.filter(Boolean):v&&typeof v==="object"?Object.values(v).filter(Boolean):[];
+const norm=s=>{const o=Object.assign(blank(),s||{});o.links=arr(o.links);o.leads=arr(o.leads);if(!["todo","rev","live"].includes(o.s))o.s="todo";return o};
+let STATE={};
+const st=id=>STATE[id]||(STATE[id]=norm());
+const peek=id=>STATE[id]||norm();
+const getLS=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},setLS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const persist=()=>setLS(LS_KEY,JSON.stringify(STATE));
+(function(){try{const r=JSON.parse(getLS(LS_KEY)||"{}");Object.keys(r).forEach(k=>{if(byId[k])STATE[k]=norm(r[k])})}catch(e){STATE={}}})();
+function status(kind,text){$("save").textContent=text;$("save").dataset.k=kind}
+const savedLabel=()=>window.FB&&FB.ready?status("ok","Synced with the team"):status("local","Saved on this device only");
+const timers={},EDITS={};
+function commit(id,o){
+ o=o||{};const S=st(id);S.updatedAt=Date.now();S._dirty=true;persist();
+ EDITS[id]=(EDITS[id]||0)+1;
+ if(o.quiet)renderTop();else render();
+ if(!(window.FB&&FB.ready))return savedLabel();
+ status("wait","Saving…");clearTimeout(timers[id]);
+ timers[id]=setTimeout(()=>{const v=EDITS[id];FB.save(id,STATE[id]).then(()=>{if(EDITS[id]===v&&STATE[id]){delete STATE[id]._dirty;persist()}savedLabel()}).catch(e=>{console.warn(e);status("err",FB.lastError||"Not synced. Saved on this device")})},o.quiet?700:0);
+}
+
+/* ---------- copy blocks ---------- */
+const INV="\u2800";
+function disc(p){
+ const all=[p.t,p.c.join(" "),p.s||""].join(" "),a=[];
+ if(p.l==="req")a.push(D.mortgage);
+ if(/short-term rental|duplex|casita|rental income|multi-family/i.test(all)&&!/income (is|isn't)( never| not)? guaranteed/i.test(p.c.join(" ")))a.push(D.rental);
+ if(p.kw==="TAX")a.push(D.tax);
+ a.push(D.realEstate);return a.join("\n");
+}
+function parts(p){
+ const a=[],J=x=>x.join("\n\n");
+ if(p.ch==="gbp"){
+  a.push({n:"Post text",x:J([p.t].concat(p.c,[disc(p)])),max:1500});
+  a.push({n:"HeyGen script (under 30 seconds)",x:p.s,words:1});
+  a.push({n:"Button link (Learn more)",x:p.link});
+ }else if(p.ch==="ytc"||p.ch==="ytb"){
+  a.push({n:"HeyGen script",x:p.s,words:1});
+  a.push({n:"YouTube title",x:p.title,max:100});
+  a.push({n:"YouTube description",x:J([J(p.c),"💻 WATCH NEXT\n"+p.next,"👉 FREE RESOURCES\n📅 Book a free call: https://booktimenow.com"+(p.page?"\n🏡 "+p.page[0]+": "+p.page[1]:""),CONNECT,D.realEstate+(/short-term rental|duplex|casita/i.test(p.title+p.t)?"\n"+D.rental:"")+"\n"+D.mortgage,p.tags.join(" ")]),max:5000});
+ }else if(p.ch==="tt"){
+  a.push({n:"Script",x:p.s,words:1});
+  a.push({n:"Caption",x:J(p.c.concat([p.tags.join(" "),disc(p)])),max:4000});
+ }else if(p.ch==="ig"){
+  a.push({n:"Caption",x:J([p.h].concat(p.c,[p.tags.join(" "),disc(p)])),max:2200});
+  if(p.slides)a.push({n:"Slide text",x:p.slides.map((s,i)=>"Slide "+(i+1)+": "+s).join("\n")});
+ }else if(p.ch==="li"){
+  a.push({n:"Post text",x:[p.h].concat(p.c,[p.tags.join(" ")],p.l==="req"?[D.mortgage]:[]).join("\n"+INV+"\n"),max:3000});
+ }else{
+  a.push({n:"Post text",x:p.c[0],max:500});
+  if(p.l==="req")a.push({n:"Reply with the disclosure",x:D.mortgage,max:500});
+ }
+ if(p.kw)a.push({n:"DM reply for "+p.kw,x:KW[p.kw]});
+ return a;
+}
+const hook=p=>p.h||(p.s?p.s.split("\n")[0]:p.c[0].split("\n")[0]);
+const LV={req:"ORM approval required",rec:"Quick review suggested",none:"No review flagged"};
+const HOL={"2027-01-18":"Martin Luther King Jr. Day. Posts can run, but make no marketing calls or texts today."};
+
+/* ---------- render ---------- */
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+const vis=p=>{const s=peek(p.id).s;return s==="live"?"live":s==="rev"?"rev":p.date<today?"miss":p.date===today?"today":""};
+const SAY={live:"Live",rev:"Question or review",miss:"Overdue",today:"Due today","":"To do"};
+const TICK='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
+const weekPosts=w=>POSTS.filter(p=>wk(p)===w),live=l=>l.filter(p=>peek(p.id).s==="live").length;
+function renderTop(){
+ const S=weekPosts(view),n=live(S),miss=S.filter(p=>vis(p)==="miss"),due=S.filter(p=>vis(p)==="today"),cur=clamp(monday(today));
+ $("num").textContent=n;
+ $("say").textContent="of "+PER+" posts "+(view===monday(today)?"this week":"the week of "+fmt(view,{month:"short",day:"numeric"}));
+ $("sub").textContent=n===PER?"Full week. Every post is live.":miss.length?plural(miss.length,"post")+" behind"+(due.length?", "+due.length+" due today":""):due.length?"On pace, "+due.length+" due today":view>today?"Starts "+fmt(view,{weekday:"long",month:"long",day:"numeric"}):"On pace";
+ const cnt=POSTS.filter(p=>p.date<today||peek(p.id).s==="live"),dn=live(POSTS),rq=POSTS.filter(p=>p.l==="req");
+ $("yr").textContent=cnt.length?Math.round(100*dn/cnt.length)+"%":"–";
+ $("tot").textContent=dn;$("totn").textContent="of "+TOTAL+" posts live";
+ $("apr").textContent=rq.filter(p=>peek(p.id).appr).length;$("aprn").textContent="of "+rq.length+" ORM approvals";
+ $("lds").textContent=POSTS.reduce((a,p)=>a+peek(p.id).leads.length,0);
+ $("wk").textContent="Week "+(WEEKS.indexOf(view)+1)+": "+fmt(view,{month:"short",day:"numeric"})+" to "+fmt(addD(view,4),{month:"short",day:"numeric"});
+ $("theme").textContent="Theme: "+THEMES[WEEKS.indexOf(view)];
+ const hol=Object.keys(HOL).find(d=>monday(d)===view);$("hol").hidden=!hol;$("hol").textContent=hol?HOL[hol]:"";
+ $("prev").disabled=view===WEEKS[0];$("next").disabled=view===WEEKS[3];$("cur").disabled=view===cur;
+ const now=i=>addD(view,i)===today?" now":"";
+ $("grid").innerHTML="<span></span>"+DAYS.map((d,i)=>`<div class="dh${now(i)}"><b>${d}</b>${+addD(view,i).slice(8)}</div>`).join("")+CH.map(c=>{
+  const x=live(c.d.map(i=>at(view,c.k,i)));
+  return `<button class="ch" data-a="tab" data-k="${c.k}" data-go="1">${c.n}<small>${x} of ${c.d.length}</small></button>`+DAYS.map((d,i)=>{
+   if(!c.d.includes(i))return `<div class="c off${now(i)}"></div>`;
+   const p=at(view,c.k,i),v=vis(p);
+   return `<div class="c${now(i)}"><button class="dot ${v}${c.r.includes(i)?" ring":""}" id="g-${p.id}" data-a="dlg" data-id="${p.id}" title="${esc(p.t)}" aria-label="${esc(c.n+", "+d+", "+p.t+". "+SAY[v])}"><i>${v==="live"?TICK:v==="rev"?"?":v==="miss"?"!":""}</i></button></div>`}).join("")}).join("");
+ const row=(p,r)=>`<li><div><b>${esc(chOf(p.ch).n)}</b> · ${esc(p.t)}<br><span class="mute">${p.date<today?`<em>Overdue from ${fmt(p.date,{weekday:"short",month:"short",day:"numeric"})}</em>`:p.date===today?"Due today at "+chOf(p.ch).time+" Arizona time":fmt(p.date,{weekday:"short",month:"short",day:"numeric"})}</span>${r?`<p>${esc(peek(p.id).q||"Ready for review, no note left.")}</p>`:""}</div><button data-a="dlg" data-id="${p.id}">Update</button></li>`;
+ const by=(a,b)=>a.date<b.date?-1:a.date>b.date?1:0,rv=POSTS.filter(p=>peek(p.id).s==="rev").sort(by),o=POSTS.filter(p=>["miss","today"].includes(vis(p))).sort(by);
+ $("rvw").hidden=!rv.length;$("rev").innerHTML=rv.map(p=>row(p,1)).join("");
+ $("osub").textContent=o.length?"Overdue first, then today.":today<WEEKS[0]?"Nothing due yet. The first posts go out Monday, January 4.":"Nothing red through today.";
+ $("open").innerHTML=o.map(p=>row(p)).join("");
+ $("month").innerHTML=WEEKS.map((w,i)=>{const c=live(weekPosts(w));return `<button data-a="week" data-w="${w}" class="${c===PER?"full":""}${w===view?" sel":""}"><i style="height:${100*c/PER}%"></i><span><b>Week ${i+1}</b>${c} of ${PER}<small>${esc(THEMES[i])}</small></span></button>`}).join("");
+ $("bars").innerHTML=CH.map(c=>{const a=cnt.filter(p=>p.ch===c.k),d=live(a),p=a.length?Math.round(100*d/a.length):0;return `<div class="bar"><b>${c.n}</b><u><i style="width:${p}%"></i></u><span>${a.length?`${p}% (${d}/${a.length})`:"–"}</span></div>`}).join("");
+ $("chs").textContent=cnt.length?"Posts live out of posts due so far.":"Scoring starts Monday, January 4.";
+ $("tabs").innerHTML=CH.map(c=>{const l=POSTS.filter(p=>p.ch===c.k);return `<button id="t-${c.k}" data-a="tab" data-k="${c.k}" aria-pressed="${tab===c.k}">${c.n}<small>${live(l)}/${l.length}</small></button>`}).join("")+`<button id="t-all" data-a="tab" data-k="all" aria-pressed="${tab==="all"}">All channels<small>${dn}/${TOTAL}</small></button>`;
+}
+const chk=(p,f,l)=>`<label class="chk"><input type="checkbox" data-id="${p.id}" data-f="${f}"${peek(p.id)[f]?" checked":""}>${l}</label>`;
+function body(p){
+ const S=peek(p.id),c=chOf(p.ch);
+ return `<div class="body">
+ <div class="acts">${["todo","rev","live"].map(s=>`<button class="s-${s}" data-a="set" data-s="${s}" data-id="${p.id}" aria-pressed="${S.s===s}">${{todo:"To do",rev:"Question or review",live:"Live"}[s]}</button>`).join("")}</div>
+ ${S.q?`<p class="note"><b>Question or review note:</b> ${esc(S.q)}</p>`:""}
+ <div class="chks">${chk(p,"made","Made")}${p.l==="none"?"":chk(p,"appr",p.l==="req"?"ORM approved":"Reviewed")}${chk(p,"sched","Scheduled")}</div>
+ <dl class="facts"><div><dt>Question it answers</dt><dd>${esc(p.q)}</dd></div>${p.os?`<div><dt>On-screen hook</dt><dd>${esc(p.os)}</dd></div>`:""}<div><dt>Call to action</dt><dd>${esc(p.kw?"Comment "+p.kw:p.cta||(p.ch==="gbp"?"Learn more button":p.ch==="ytc"||p.ch==="ytb"?"Book a call (link on the channel)":"Reply to the question"))}</dd></div><div><dt>What to show</dt><dd>${esc(p.v)}</dd></div></dl>
+ ${parts(p).map((x,i)=>`<div class="copy"><div><b>${esc(x.n)}</b><span class="mute">${x.max?x.x.length.toLocaleString("en-US")+" of "+x.max.toLocaleString("en-US")+" characters":x.words?x.x.split(/\s+/).length+" words":""}</span><button data-a="copy" data-id="${p.id}" data-i="${i}">Copy</button></div><pre>${esc(x.x)}</pre></div>`).join("")}
+ <p class="lv ${p.l}"><b>${LV[p.l]}.</b> ${esc(p.why)}</p>
+ <h5>Steps</h5><ol>${c.steps(p).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+ ${p.l==="none"?"":`<h5>${p.l==="req"?"ORM approval":"Review"}</h5><div class="row"><input aria-label="Approved by" placeholder="Approved by, or ticket number" data-id="${p.id}" data-t="apprBy" value="${esc(S.apprBy)}"><input type="date" aria-label="Approved on" data-id="${p.id}" data-t="apprOn" value="${esc(S.apprOn)}"></div>`}
+ <h5>Links</h5>${S.links.length?`<ul class="items">${S.links.map(l=>`<li><a href="${esc(safeUrl(l.url)||"#")}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a><button data-a="rm" data-w="links" data-x="${esc(l.id)}" data-id="${p.id}">Remove</button></li>`).join("")}</ul>`:""}
+ <div class="row"><input id="ll-${p.id}" aria-label="Link name" placeholder="Name, like Live post or HeyGen video"><input id="lu-${p.id}" aria-label="Link" placeholder="Paste the link" data-enter="addlink" data-id="${p.id}"><button data-a="addlink" data-id="${p.id}">Add link</button></div>
+ <h5>Leads</h5>${S.leads.length?`<ul class="items">${S.leads.map(l=>`<li><span><b>${esc(l.name||"No name")}</b> ${esc([l.contact,l.note,l.date].filter(Boolean).join(" · "))}</span><button data-a="rm" data-w="leads" data-x="${esc(l.id)}" data-id="${p.id}">Remove</button></li>`).join("")}</ul>`:""}
+ <div class="row"><input id="dn-${p.id}" aria-label="Lead name" placeholder="Name or handle"><input id="dc-${p.id}" aria-label="Lead contact" placeholder="Phone or email"><input id="dt-${p.id}" aria-label="Lead interest" placeholder="What they want" data-enter="addlead" data-id="${p.id}"><button data-a="addlead" data-id="${p.id}">Add lead</button></div>
+ <h5><label for="nt-${p.id}">Notes</label></h5><textarea id="nt-${p.id}" data-id="${p.id}" data-t="notes">${esc(S.notes)}</textarea></div>`;
+}
+function card(p){
+ const v=vis(p),o=open.has(p.id),c=chOf(p.ch),S=peek(p.id);
+ return `<article class="post ${v||"todo"}" id="p-${p.id}"><button class="hd" id="h-${p.id}" data-a="toggle" data-id="${p.id}" aria-expanded="${o}">
+ <span class="date"><b>${+p.date.slice(8)}</b>${fmt(p.date,{weekday:"short"})}</span>
+ <span class="tt"><b>${esc(p.t)}</b><span class="hk">${esc(hook(p))}</span><span class="mute">${p.kind?esc(p.kind)+" · ":""}${c.time} Arizona (${manila(c.time)} Manila)${c.r.includes(dow(p.date))?" · Instinct script":""}${p.l==="req"?` · <em class="${S.appr?"ok":""}">${S.appr?"ORM approved":"Needs ORM approval"}</em>`:""}</span></span>
+ <span class="pill ${v||"todo"}">${SAY[v]}</span></button>${o?body(p):""}</article>`;
+}
+function matches(p){
+ const S=peek(p.id);
+ if(F.week!=="all"&&wk(p)!==F.week)return false;
+ if(F.status==="orm"?!(p.l==="req"&&!S.appr):F.status==="over"?vis(p)!=="miss":F.status==="fill"?!/\[/.test((p.h||"")+p.c.join("")+(p.kw?KW[p.kw]:"")):F.status!=="all"&&S.s!==F.status)return false;
+ const q=F.q.trim().toLowerCase();
+ return !q||[p.t,p.q,p.h,p.s,p.c.join(" "),p.kw,p.title,p.tags.join(" "),S.notes,S.q,S.leads.map(l=>l.name+" "+l.contact+" "+l.note).join(" ")].join(" ").toLowerCase().includes(q);
+}
+function section(c){
+ const all=POSTS.filter(p=>p.ch===c.k),l=all.filter(matches);
+ if(tab==="all"&&!l.length)return "";
+ return `<section class="chan"><h3>${esc(c.f)}</h3><p class="mute">${c.d.map(i=>DAYS[i]).join(", ")} at ${c.time} Arizona time. ${esc(c.how)}. ${live(all)} of ${all.length} live.</p>
+ <div class="brief"><p><b>Goal:</b> ${esc(c.goal)}</p><ul>${c.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>
+ ${l.length?WEEKS.map((w,i)=>{const x=l.filter(p=>wk(p)===w);return x.length?`<h4>Week ${i+1} <span class="mute">${esc(THEMES[i])}</span></h4>${x.map(card).join("")}`:""}).join(""):`<p class="empty">No ${esc(c.n)} posts match these filters.</p>`}</section>`;
+}
+function renderList(){
+ const h=(tab==="all"?CH:[chOf(tab)]).map(section).join("");
+ $("list").innerHTML=h||'<p class="empty">No posts match these filters.</p>';
+}
+function render(){
+ const a=document.activeElement,f=a&&a.id,ty=isTyping();
+ renderTop();if(ty)pending=true;else renderList();
+ if(f&&$(f)&&document.activeElement!==$(f))$(f).focus({preventScroll:true});
+}
+/* Don't redraw the cards under someone who's typing */
+let pending=false;
+const isTyping=()=>{const a=document.activeElement;return !!(a&&$("list").contains(a)&&a.matches("textarea,input:not([type=checkbox])"))};
+$("list").addEventListener("focusout",()=>setTimeout(()=>{if(pending&&!isTyping()&&!holdDown){pending=false;renderList()}},0));
+let holdDown=false;document.addEventListener("pointerdown",()=>{holdDown=true});document.addEventListener("pointerup",()=>setTimeout(()=>{holdDown=false;if(pending&&!isTyping()){pending=false;renderList()}},60));
+
+/* ---------- actions ---------- */
+function safeUrl(u){u=String(u||"").trim();if(!u)return null;if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u="https://"+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes(".")?x.href:null}catch(e){return null}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let tt;function toast(m){$("toast").textContent=m;$("toast").className="on";clearTimeout(tt);tt=setTimeout(()=>$("toast").className="",2600)}
+let ansR=null;
+function ask(h,m,ok){$("ah").textContent=h;$("am").textContent=m;$("ay").textContent=ok;$("ask").showModal();return new Promise(r=>ansR=r)}
+$("ay").onclick=()=>{const r=ansR;ansR=null;$("ask").close();r&&r(true)};$("an").onclick=()=>$("ask").close();
+$("ask").addEventListener("close",()=>{const r=ansR;ansR=null;r&&r(false)});
+async function setStatus(id,s,q){
+ const p=byId[id];
+ if(s==="live"&&p.l==="req"&&!peek(id).appr&&!await ask("This one needs ORM approval","No approval is recorded for \""+p.t+"\". Mark it live anyway?","Mark live anyway"))return;
+ const S=st(id);S.s=s;if(q!==undefined)S.q=q;if(s==="live"){S.made=S.sched=true}
+ commit(id);
+}
+let sel=null;
+function openDlg(id){const p=byId[id];sel=id;$("dtt").textContent=p.t;$("dd").textContent=chOf(p.ch).f+". "+fmt(p.date,{weekday:"long",month:"long",day:"numeric"})+" at "+chOf(p.ch).time+" Arizona time.";$("note").value=peek(id).q;$("dlg").showModal()}
+const pick=s=>{const id=sel,q=$("note").value.trim();$("dlg").close();setStatus(id,s,q)};
+$("sg").onclick=()=>pick("live");$("sy").onclick=()=>pick("rev");$("sr").onclick=()=>pick("todo");$("sx").onclick=()=>$("dlg").close();
+$("so").onclick=()=>{const id=sel;$("dlg").close();showPost(id)};
+function showPost(id){tab=byId[id].ch;clearF();open.add(id);renderTop();renderList();const el=$("p-"+id);el.scrollIntoView({block:"start"});$("h-"+id).focus({preventScroll:true})}
+function clearF(){F.q="";F.week="all";F.status="all";$("fq").value="";$("fw").value="all";$("fs").value="all"}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();if(!ok)return toast("Couldn't copy. Select the text and copy it by hand.")}toast("Copied")}
+const val=i=>($(i)&&$(i).value.trim())||"";
+const ACT={
+ toggle:e=>{const id=e.dataset.id;open.has(id)?open.delete(id):open.add(id);renderList();$("h-"+id).focus({preventScroll:true})},
+ tab:e=>{tab=e.dataset.k;renderTop();renderList();if(e.dataset.go)$("channels").scrollIntoView();else $("t-"+tab).focus({preventScroll:true})},
+ dlg:e=>openDlg(e.dataset.id),set:e=>{const s=e.dataset.s;s==="rev"?openDlg(e.dataset.id):setStatus(e.dataset.id,s)},
+ week:e=>{view=e.dataset.w;renderTop();$("wk").scrollIntoView({block:"center"})},
+ copy:e=>copy(parts(byId[e.dataset.id])[+e.dataset.i].x),
+ addlink:e=>{const id=e.dataset.id,u=safeUrl(val("lu-"+id));if(!u)return toast("Paste a full link first.");st(id).links.push({id:uid(),label:val("ll-"+id)||new URL(u).hostname.replace(/^www\./,""),url:u});done(id)},
+ addlead:e=>{const id=e.dataset.id,n=val("dn-"+id),c=val("dc-"+id);if(!n&&!c)return toast("Add a name or a way to reach them.");st(id).leads.push({id:uid(),name:n,contact:c,note:val("dt-"+id),date:fmt(az(),{month:"short",day:"numeric",year:"numeric"})});done(id)},
+ rm:async e=>{const{id,w,x}=e.dataset;if(!await ask("Remove this?","It's removed for everyone using the planner.","Remove"))return;const S=st(id);S[w]=S[w].filter(l=>l.id!==x);commit(id)},
+ expand:()=>{(tab==="all"?POSTS:POSTS.filter(p=>p.ch===tab)).filter(matches).forEach(p=>open.add(p.id));renderList()},
+ collapse:()=>{open.clear();renderList()},clear:()=>{clearF();renderList()},csv,backup,restore:()=>$("file").click(),reset};
+function done(id){if(document.activeElement)document.activeElement.blur();commit(id)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&ACT[b.dataset.a])ACT[b.dataset.a](b)});
+document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-enter]");if(b&&e.key==="Enter"){e.preventDefault();ACT[b.dataset.enter](b)}});
+document.addEventListener("change",e=>{const t=e.target;if(t.matches("input[data-f]")){const S=st(t.dataset.id);S[t.dataset.f]=t.checked;if(t.dataset.f==="appr"&&t.checked&&!S.apprOn)S.apprOn=az();commit(t.dataset.id)}});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.t){st(t.dataset.id)[t.dataset.t]=t.value;commit(t.dataset.id,{quiet:true})}});
+$("fq").oninput=e=>{F.q=e.target.value;if(F.q&&tab!=="all"){tab="all";renderTop()}renderList()};
+$("fw").innerHTML='<option value="all">All 4 weeks</option>'+WEEKS.map((w,i)=>`<option value="${w}">Week ${i+1}, from ${fmt(w,{month:"short",day:"numeric"})}</option>`).join("");
+$("fw").onchange=e=>{F.week=e.target.value;renderList()};$("fs").onchange=e=>{F.status=e.target.value;renderList()};
+$("prev").onclick=()=>{view=clamp(addD(view,-7));renderTop()};$("next").onclick=()=>{view=clamp(addD(view,7));renderTop()};$("cur").onclick=()=>{view=clamp(monday(today));renderTop()};
+setInterval(()=>{const t=az();if(t!==today){const w=clamp(monday(today));today=t;if(view===w)view=clamp(monday(t));render()}},60000);
+
+/* ---------- export, restore, reset ---------- */
+function dl(n,t,m){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function csv(){
+ const q=v=>{v=String(v==null?"":v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},y=b=>b?"Yes":"No";
+ const H=["Date","Day","Time (Arizona)","Channel","Topic","Question it answers","Hook","Keyword","Review level","Status","Question or review note","Made","Approved","Scheduled","Approved by","Approved on","Links","Leads","Notes"];
+ dl("content-planner-january-2027.csv","\ufeff"+[H].concat(POSTS.map(p=>{const S=peek(p.id);return[p.date,fmt(p.date,{weekday:"long"}),chOf(p.ch).time,chOf(p.ch).f,p.t,p.q,hook(p),p.kw||"",LV[p.l],SAY[vis(p)],S.q,y(S.made),p.l==="none"?"Not needed":y(S.appr),y(S.sched),S.apprBy,S.apprOn,S.links.map(l=>l.label+": "+l.url).join(" ; "),S.leads.map(l=>[l.name,l.contact,l.note,l.date].filter(Boolean).join(" | ")).join(" ; "),S.notes]})).map(r=>r.map(q).join(",")).join("\r\n"),"text/csv");
+}
+function backup(){dl("content-planner-january-2027-backup.json",JSON.stringify({app:"mv-planner-2027-01",exportedAt:new Date().toISOString(),progress:STATE},(k,v)=>k==="_dirty"?undefined:v,2),"application/json")}
+$("file").onchange=async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;let g;
+ try{g=JSON.parse(await f.text());g=g.progress||g;if(!g||typeof g!=="object"||(!Object.keys(g).some(k=>byId[k])))throw 0}catch(x){return toast("That isn't a backup from this planner.")}
+ if(!await ask("Restore this backup?","It replaces the current progress for everyone using the planner.","Restore"))return;
+ STATE={};Object.keys(g).forEach(k=>{if(byId[k]){STATE[k]=norm(g[k]);STATE[k]._dirty=true}});persist();render();
+ if(window.FB&&FB.ready)try{await FB.restore(STATE);TRACKER.clearDirty(Object.keys(STATE));savedLabel()}catch(x){console.warn(x);status("err",FB.lastError||"Not synced. Saved on this device")}
+ toast("Backup restored");
+};
+async function reset(){
+ if(!await ask("Reset January?","This clears every status, note, link and lead in this planner for everyone. Last month's tracker isn't touched. Download a backup first if you might want this back.","Reset January"))return;
+ const id=uid();Object.keys(timers).forEach(k=>clearTimeout(timers[k]));STATE={};setLS(LS_RESET,id);persist();open.clear();render();
+ if(window.FB&&FB.ready)try{await FB.resetAll(id);savedLabel()}catch(x){console.warn(x);return status("err","Reset didn't reach the team. Try again")}
+ toast("January is reset");
+}
+
+/* ---------- hooks for the Firebase block ---------- */
+window.TRACKER={posts:POSTS.map(p=>p.id),getState:()=>STATE,
+ applyRemote(id,d){if(STATE[id]&&STATE[id]._dirty)return false;STATE[id]=norm(d);return true},
+ removeLocal(id){if(STATE[id]&&!STATE[id]._dirty){delete STATE[id];return true}return false},
+ adoptReset(r){if(r&&r!==getLS(LS_RESET)){setLS(LS_RESET,r);STATE={};persist();return true}return false},
+ clearDirty(ids){ids.forEach(i=>{if(STATE[i])delete STATE[i]._dirty});persist()},
+ isFirstSync:()=>!getLS(LS_KEY+"-synced"),markSynced:()=>setLS(LS_KEY+"-synced","1"),
+ rerender:render,persist,savedLabel,setStorageStatus:status};
+$("disc").textContent=D.realEstate+" "+D.mortgage;
+render();savedLabel();
+})();
+</script>
+
+<!-- ================= FIREBASE REALTIME DATABASE SYNC =================
+Same database as the last tracker, new folder: contentPlanner2027Jan
+In Firebase: Realtime Database > Rules. Keep your existing lines, add this one inside "rules", then Publish:
+    "contentPlanner2027Jan": { ".read": true, ".write": true }
+===================================================================== -->
+<script>
+(function () {
+    // =========================================================================
+    // 👇 HARDCODE YOUR FIREBASE REALTIME DATABASE URL BETWEEN THE QUOTES 👇
+    // Example: const FIREBASE_DB_URL = "https://vallee-content-sync-default-rtdb.firebaseio.com";
+    // =========================================================================
+    const FIREBASE_DB_URL = "https://day-plan-e6d53-default-rtdb.firebaseio.com/";
+
+    const NODE = "contentPlanner2027Jan";   // separate from last month's "trackerProgress", so nothing is overwritten
+    const base = FIREBASE_DB_URL.trim().replace(/\/+$/, "");
+    const looksValid = /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(base);
+    if (!base || /YOUR[-_]/i.test(base) || !looksValid) { console.info("[sync] Firebase URL not set or invalid — running local-only:", base); return; }
+
+    const url = (path = "") => `${base}/${NODE}${path}.json`;
+    const clean = d => { const o = JSON.parse(JSON.stringify(d)); delete o._dirty; o.updatedAt = { ".sv": "timestamp" }; return o; };
+    async function req(method, path, body) {
+        const r = await fetch(url(path), { method, headers: { "Content-Type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+        if (!r.ok) { const txt = await r.text(); window.FB.lastError = (r.status === 401 || /permission/i.test(txt)) ? "Firebase is blocking this. Check the rules" : `Firebase error ${r.status}`; throw new Error(`[sync] ${method} ${r.status}: ${txt}`); }
+        return r.json();
+    }
+    window.FB = {
+        ready: true, lastError: "",
+        save: (id, data) => req("PUT", `/${id}`, clean(data)),
+        bulk: state => req("PATCH", "", Object.fromEntries(Object.entries(state).map(([k, v]) => [k, clean(v)]))),
+        // Restore replaces every post node (posts missing from the backup are removed) but keeps the reset marker
+        restore: state => req("PATCH", "", Object.fromEntries(TRACKER.posts.map(k => [k, state[k] ? clean(state[k]) : null]))),
+        // Reset writes ONLY a new reset marker, so other devices know to wipe and never re-upload old data
+        resetAll: resetId => req("PUT", "", { _reset: { id: resetId, at: { ".sv": "timestamp" } } })
+    };
+
+    let mirror = {}, initial = true;
+    const setAt = (obj, parts, val) => {
+        if (!parts.length) return val;
+        const [k, ...rest] = parts; const o = (obj && typeof obj === "object") ? obj : {};
+        const v = setAt(o[k], rest, val); if (v === null || v === undefined) delete o[k]; else o[k] = v; return o;
+    };
+    function applyTouched(ids) {
+        let changed = false;
+        if (mirror._reset && TRACKER.adoptReset(mirror._reset.id)) changed = true;
+        ids.forEach(id => {
+            if (!TRACKER.posts.includes(id)) return;
+            const remote = mirror[id];
+            if (remote == null) { if (TRACKER.removeLocal(id)) changed = true; }
+            else if (TRACKER.applyRemote(id, remote)) changed = true;
+        });
+        if (changed) { TRACKER.persist(); TRACKER.rerender(); }
+        TRACKER.savedLabel();
+    }
+    function onEvent(kind, msg) {
+        let payload; try { payload = JSON.parse(msg.data); } catch (e) { return; }
+        if (!payload) return;
+        const parts = payload.path.split("/").filter(Boolean);
+        if (kind === "put" && !parts.length && initial) {
+            initial = false;
+            mirror = payload.data || {};
+            // Wipe local data if another device reset the tracker since this browser last synced
+            const wiped = mirror._reset ? TRACKER.adoptReset(mirror._reset.id) : false;
+            // Upload ONLY edits this browser made that never reached Firebase (no resurrecting old/removed data)
+            const S = TRACKER.getState(), push = {}, first = TRACKER.isFirstSync();
+            Object.entries(S).forEach(([id, d]) => { if (d._dirty || (first && !mirror[id] && d.updatedAt > 0)) { d._dirty = true; push[id] = d; } });
+            TRACKER.markSynced();
+            applyTouched(Object.keys(mirror).concat(TRACKER.posts));
+            if (wiped) { TRACKER.persist(); TRACKER.rerender(); }
+            if (Object.keys(push).length) window.FB.bulk(push).then(() => { TRACKER.clearDirty(Object.keys(push)); TRACKER.savedLabel(); })
+                .catch(e => { console.warn(e); TRACKER.setStorageStatus("err", window.FB.lastError || "Not synced. Saved on this device"); });
+            return;
+        }
+        if (kind === "put") {
+            if (!parts.length) { const ids = new Set([...Object.keys(mirror), ...Object.keys(payload.data || {})]); mirror = payload.data || {}; applyTouched([...ids]); }
+            else { mirror = setAt(mirror, parts, payload.data) || {}; applyTouched([parts[0]]); }
+        } else if (kind === "patch") {
+            const touched = new Set();
+            Object.entries(payload.data || {}).forEach(([k, v]) => { const full = [...parts, ...k.split("/").filter(Boolean)]; mirror = setAt(mirror, full, v) || {}; touched.add(full[0]); });
+            applyTouched([...touched]);
+        }
+    }
+
+    TRACKER.setStorageStatus("wait", "Connecting to Firebase…");
+    fetch(url() + "?shallow=true").then(async r => {
+        if (r.status === 401 || r.status === 403) { TRACKER.setStorageStatus("err", "Firebase is blocking this. Check the rules"); return; }
+        if (r.status === 404) { TRACKER.setStorageStatus("err", "Database URL not found"); return; }
+        if (!r.ok) { TRACKER.setStorageStatus("err", `Firebase error ${r.status}`); console.warn("[sync]", await r.text()); return; }
+        const es = new EventSource(url());
+        es.addEventListener("put", m => onEvent("put", m));
+        es.addEventListener("patch", m => onEvent("patch", m));
+        es.addEventListener("keep-alive", () => {});
+        es.addEventListener("cancel", () => TRACKER.setStorageStatus("err", "Firebase is blocking this. Check the rules"));
+        es.onerror = () => TRACKER.setStorageStatus(es.readyState === EventSource.CLOSED ? "err" : "wait", es.readyState === EventSource.CLOSED ? "Offline. Saved on this device" : "Reconnecting…");
+        es.onopen = () => TRACKER.savedLabel();
+    }).catch(err => { console.warn("[sync] Could not reach Firebase:", err); TRACKER.setStorageStatus("err", "Can't reach Firebase. Saved on this device"); });
+})();
+</script>
+</body>
+</html>
